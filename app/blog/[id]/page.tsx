@@ -6,9 +6,8 @@ import { getBlogPostById, getBlogPosts } from "@/lib/action";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
-import Image from "next/image";
 import type { BlogPost } from "@/models/types";
-import BlogHeroSlider from "@/components/shared/BlogHeroSlider";
+import HeroSlider from "@/components/shared/HeroSlider";
 
 export const dynamic = "force-dynamic";
 
@@ -77,7 +76,7 @@ const heroImages =
  
 return (
   <main className="min-h-screen w-full">
-    <div className="px-[6%] max-w-[1180px] mx-auto pt-6">
+    <div className=" px-[5%] sm:px-[6%] mx-auto pt-6">
       <Link
         href="/blog"
         className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-text2 mb-4"
@@ -88,11 +87,11 @@ return (
  
       {heroImages.length > 0 && (
         <div className="relative w-full h-[280px] sm:h-[360px] md:h-[420px] rounded-2xl overflow-hidden mb-6">
-          <BlogHeroSlider images={heroImages} title={post.title} />
+          <HeroSlider images={heroImages} title={post.title} />
         </div>
       )}
  
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] sm:text-xs font-mono text-text2 mb-3">
+      <div className="flex flex-wrap items-center gap-y-1 text-[10px] sm:text-xs font-mono text-text2">
         <span className="text-accent uppercase font-semibold tracking-wider">
           {post.category}
         </span>
@@ -117,7 +116,7 @@ return (
 
     </div>
       {/* ===== ARTICLE BODY ===== */}
-      <article className="w-full px-[5%] sm:px-[6%] py-3 sm:py-5 space-y-8">
+      <article className="w-full px-[5%] sm:px-[6%] space-y-8">
         <div className="markdown-body">
           <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
             {content}

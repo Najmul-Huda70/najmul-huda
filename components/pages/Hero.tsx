@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site-config";
 import ParticleHeroImage from "@/components/shared/ParticleCanvas";
 import { SlideUp, FadeIn } from "@/components/ui/MotionWrapper";
+import ResumeButton from "../shared/ResumeModal";
 
 export default function Hero() {
   return (
@@ -51,14 +52,7 @@ export default function Hero() {
             >
               Get in touch
             </Link>
-            <a
-              href={SITE.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="px-6 py-3 rounded-full text-sm font-medium border border-border text-text hover:border-accent hover:text-accent transition-colors"
-            >
-              Résumé ↗
-            </a>
+           <ResumeButton resumeUrl={SITE.resumeUrl} />
           </div>
         </SlideUp>
 

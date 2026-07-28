@@ -8,7 +8,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import type { Work } from "@/models/types";
-import BlogHeroSlider from "@/components/shared/BlogHeroSlider";
+import HeroSlider from "@/components/shared/HeroSlider";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +64,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
   return (
     <main className="min-h-screen w-full">
       {/* ===== HERO — contained within the page column, not full-bleed ===== */}
-      <div className="px-[6%] max-w-[1180px] mx-auto pt-6">
+      <div className="px-[5%] sm:px-[6%] max-w-[1180px] mx-auto pt-6">
         <Link
           href="/work"
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-text2 mb-4"
@@ -75,7 +75,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
         {heroImages.length > 0 && (
           <div className="relative w-full h-[280px] sm:h-[360px] md:h-[420px] rounded-2xl overflow-hidden mb-6">
-            <BlogHeroSlider images={heroImages} title={work.title} />
+            <HeroSlider images={heroImages} title={work.title} />
           </div>
         )}
 
@@ -91,12 +91,10 @@ export default async function WorkDetailPage({ params }: PageProps) {
           <span>&middot;</span>
           <span className="capitalize">{work.type}</span>
         </div>
-
-
       </div>
 
       {/* ===== BODY ===== */}
-      <article className="w-full px-[6%] max-w-[1180px] mx-auto py-3 sm:py-5 space-y-8">
+      <article className="w-full px-[5%] sm:px-[6%] max-w-[1180px] mx-auto py-3 sm:py-5 space-y-8">
         {/* Metric + links */}
         {work.metricValue && (
           <div className="flex items-baseline gap-2">
@@ -109,7 +107,10 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
         {content && (
           <div className="markdown-body">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeHighlight]}
+            >
               {content}
             </ReactMarkdown>
           </div>
