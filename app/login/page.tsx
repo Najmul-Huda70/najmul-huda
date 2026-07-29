@@ -31,29 +31,6 @@ export default function LoginForm() {
     }
   };
 
-  const handleDemoLogin = async () => {
-    setIsLoading(true);
-    setError("");
-
-    try {
-      const { data, error } = await signIn.email({
-        email: process.env.NEXT_PUBLIC_EMAIL as string,
-        password: process.env.NEXT_PUBLIC_EMAIL_PASS as string
-      });
-
-      if (error) {
-        toast.error(error.message || "Demo login failed.");
-        return;
-      }
-      toast.success("Logged in as Demo Admin.");
-      window.location.href = '/';
-    } catch (err) {
-      setError("Demo login failed.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-screen flex justify-center items-center">
       <div className="w-full max-w-md mx-auto bg-surface border border-border p-8 rounded-2xl">
@@ -140,16 +117,6 @@ export default function LoginForm() {
             ) : (
               "[ SIGN IN ]"
             )}
-          </button>
-
-          {/* Direct Demo Login Button */}
-          <button
-            type="button"
-            disabled={isLoading}
-            onClick={handleDemoLogin}
-            className="w-full py-3 rounded-xl border border-accent/20 text-accent font-mono text-xs tracking-wider uppercase hover:border-accent hover:bg-accent/5 transition-all duration-300 disabled:opacity-50 flex justify-center items-center gap-2"
-          >
-            {isLoading ? "Please wait..." : "[ Direct Demo Login ]"}
           </button>
         </form>
       </div>
