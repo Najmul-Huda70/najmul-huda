@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Najmul Huda",
-  role: "FULL STACK DEVELOPER / PROBLEM SOLVER ",
+  role: "MERN Stack DEVELOPER / PROBLEM SOLVER ",
   location: "BANGLADESH",
   email: "contact.najmulhuda@gmail.com",
   social: {

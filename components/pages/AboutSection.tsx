@@ -5,12 +5,11 @@ import profilePhoto from "@/public/image/najmul.png";
 import { RevealOnScroll, StaggerContainer, StaggerItem } from "@/components/ui/MotionWrapper";
 
 const SKILLS = [
-  "Full Stack Dev",
+  "MERN Stack Dev",
   "Problem Solving",
   "Next.js",
   "TypeScript",
-  "System Design",
-  "Competitive Programming",
+  
 ];
 
 export default function AboutSection() {
@@ -49,7 +48,7 @@ export default function AboutSection() {
               that deserve real solutions.
             </h2>
             <p className="text-text2 text-[15px] leading-[1.8] mb-5 max-w-[560px]">
-              Full-stack web development is my focus — from designing APIs and
+              MERN-stack web development is my focus — from designing APIs and
               data models to shipping clean, responsive interfaces in production.
             </p>
             <p className="text-text2 text-[15px] leading-[1.8] mb-8 max-w-[560px]">

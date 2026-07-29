@@ -586,7 +586,7 @@ function ExperienceManager({
                 type="text"
                 name="role"
                 required
-                placeholder="e.g. Senior Full-Stack Engineer"
+                placeholder="e.g. MERN-Stack Engineer"
                 className="w-full bg-surface2/60 border border-border/60 rounded-xl px-3.5 py-2 text-xs text-text focus:outline-none focus:border-accent"
               />
             </div>

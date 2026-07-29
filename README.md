@@ -1,6 +1,6 @@
 # Najmul Huda — Portfolio
 
-Full-stack developer & competitive-programmer portfolio, built with Next.js
+MERN-stack developer & competitive-programmer portfolio, built with Next.js
 (App Router) + TypeScript + Tailwind CSS + MongoDB + better-auth.
 
 ## Stack

@@ -3,7 +3,7 @@ import RevealSection from "@/components/shared/RevealSection";
 
 const SERVICES = [
   {
-    title: "Full-Stack Web Apps",
+    title: "MERN-Stack Web Apps",
     description:
       "End-to-end product builds on Next.js and TypeScript — from database schema to deployed UI. Authentication, dashboards, admin panels, and everything in between.",
     tags: ["Next.js", "Node.js", "PostgreSQL / MongoDB"],

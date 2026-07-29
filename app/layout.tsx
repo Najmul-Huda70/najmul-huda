@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | Najmul Huda",
   },
   description:
-    "Full-stack developer and Problem Solver building fast, reliable web apps with Next.js and TypeScript, and solving algorithmic problems on Codeforces and LeetCode.",
+    "MERN-stack developer and Problem Solver building fast, reliable web apps with Next.js and TypeScript, and solving algorithmic problems on Codeforces and LeetCode.",
   openGraph: {
     type: "website",
     locale: "en_US",

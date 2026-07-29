@@ -33,7 +33,7 @@ export default function Hero() {
 
         <SlideUp delay={0.28}>
           <p className="text-[16px] text-text2 max-w-[440px] leading-[1.7] mb-8">
-            Full Stack Developer building fast, reliable web apps — and solving
+            MERN-stack Developer building fast, reliable web apps — and solving
             algorithmic problems. Studying CSE, 1x ICPC Dhaka Regional, 2x IUPC.
           </p>
         </SlideUp>
