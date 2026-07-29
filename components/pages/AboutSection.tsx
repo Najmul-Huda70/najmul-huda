@@ -9,7 +9,7 @@ const SKILLS = [
   "Problem Solving",
   "Next.js",
   "TypeScript",
-  
+
 ];
 
 export default function AboutSection() {
@@ -52,8 +52,8 @@ export default function AboutSection() {
               data models to shipping clean, responsive interfaces in production.
             </p>
             <p className="text-text2 text-[15px] leading-[1.8] mb-8 max-w-[560px]">
-              Studying CSE, with a competitive programming background (1x ICPC
-              Dhaka Regional, 2x IUPC) that trained me to write efficient,
+              Studying CSE, with a Problem Solving background (1x ICPC
+              Dhaka Regional, 3x IUPC) that trained me to write efficient,
               precise code — a mindset I carry into every product I build.
             </p>
           </RevealOnScroll>
