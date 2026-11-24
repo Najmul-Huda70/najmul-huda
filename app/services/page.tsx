@@ -53,7 +53,7 @@ export default function ServicesSection() {
   return (
     <RevealSection
       id="services"
-      className="px-5 sm:px-[6%] py-14 sm:py-20 max-w-[1180px] mx-auto"
+      className="py-14 sm:py-20"
     >
       {/* Header */}
       <div className="max-w-[640px] mb-14 sm:mb-20">
@@ -75,7 +75,7 @@ export default function ServicesSection() {
         {SERVICES.map((service) => (
           <div
             key={service.title}
-            className="bg-surface border border-border rounded-2xl p-6 sm:p-7 transition-all duration-250 hover:border-accent hover:-translate-y-1"
+            className="bg-surface border border-border rounded-xl p-6 sm:p-7 transition-all duration-250 hover:border-accent hover:-translate-y-1"
           >
             <h3 className="font-serif italic text-xl sm:text-[22px] text-text mb-3">
               {service.title}

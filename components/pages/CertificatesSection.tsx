@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import type { CertificateItem } from "@/models/types";
 import EmptyState from "@/components/shared/EmptyState";
 import { Award, ExternalLink, Calendar, CheckCircle2 } from "lucide-react";
@@ -30,7 +31,7 @@ export default function CertificatesSection({ items }: { items: CertificateItem[
         {sortedItems.map((item, index) => (
           <div
             key={item._id || index}
-            className="group bg-surface/30 border border-border/60 hover:border-accent/40 rounded-2xl p-6 transition-all duration-300 backdrop-blur-sm flex flex-col justify-between"
+            className="group bg-surface/30 border border-border/60 hover:border-accent/40 rounded-xl p-6 transition-all duration-300 backdrop-blur-sm flex flex-col justify-between"
           >
             <div>
               {/* Header with Icon/Image & Date */}
@@ -82,7 +83,7 @@ export default function CertificatesSection({ items }: { items: CertificateItem[
               )}
 
               {item.credentialUrl && (
-                <a
+                <Link
                   href={item.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -90,7 +91,7 @@ export default function CertificatesSection({ items }: { items: CertificateItem[
                 >
                   <span>Verify</span>
                   <ExternalLink size={13} />
-                </a>
+                </Link>
               )}
             </div>
           </div>

@@ -18,7 +18,7 @@ export default async function ResumePage() {
   ]);
 
   return (
-    <main className="min-h-screen px-[6%] py-12 sm:py-16 max-w-[1180px] mx-auto">
+    <main className="min-h-screen py-12 sm:py-16">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto mb-12">
         <p className="font-mono text-[11px] tracking-[2.5px] text-accent uppercase mb-2">

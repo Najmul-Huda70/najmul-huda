@@ -1,15 +1,18 @@
 "use client";
 
 import { signIn } from "@/lib/auth-client";
+import Link from "next/link";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+
 export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,7 +26,7 @@ export default function LoginForm() {
         return;
       }
       toast.success("Login successful.");
-     window.location.href = '/';
+      window.location.href = '/';
     } catch (err) {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -32,55 +35,55 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex justify-center items-center">
-      <div className="w-full max-w-md mx-auto bg-surface border border-border p-8 rounded-2xl">
+    <div className="min-h-screen flex justify-center items-center px-4">
+      <div className="w-full max-w-md mx-auto bg-card border border-border p-8 rounded-xl shadow-sm">
         <div className="mb-8">
-          <p className="font-mono text-[10px] tracking-[2px] text-accent uppercase mb-2">[ AUTHENTICATION ]</p>
+          <p className="font-mono text-[10px] tracking-[2px] text-muted uppercase mb-2">[ AUTHENTICATION ]</p>
           <h2 className="font-serif italic text-3xl text-text">Welcome back.</h2>
-          <p className="text-text2 text-xs mt-1">Enter your credentials to access the console.</p>
+          <p className="text-muted text-xs mt-1">Enter your credentials to access the console.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Email Input */}
           <div className="space-y-1.5">
-            <label className="font-mono text-[11px] tracking-wider text-text2 uppercase block">
+            <label className="font-mono text-[11px] tracking-wider text-muted uppercase block">
               Email Address
             </label>
-            <input
+            <Input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full bg-surface2/40 border border-border/80 rounded-xl px-4 py-3 text-sm text-text placeholder:text-text3 focus:outline-none focus:border-accent transition-all font-sans"
             />
           </div>
 
           {/* Password Input */}
           <div className="space-y-1.5">
             <div className="flex justify-between items-center">
-              <label className="font-mono text-[11px] tracking-wider text-text2 uppercase block">
+              <label className="font-mono text-[11px] tracking-wider text-muted uppercase block">
                 Password
               </label>
-              <a href="#" className="font-mono text-[10px] text-accent hover:underline">
+              <Link href="#" className="font-mono text-[10px] text-muted hover:text-text transition-colors">
                 [ FORGOT? ]
-              </a>
+              </Link>
             </div>
             
             <div className="relative flex items-center">
-              <input
+              <Input
                 type={showPassword ? "text" : "password"} 
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-surface2/40 border border-border/80 rounded-xl px-4 py-3 pr-12 text-sm text-text placeholder:text-text3 focus:outline-none focus:border-accent transition-all font-sans"
+                className="pr-12"
               />
               
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 text-text3 hover:text-text transition-colors focus:outline-none p-1"
+                className="absolute right-3.5 text-muted hover:text-text transition-colors focus:outline-none p-1"
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
@@ -98,26 +101,20 @@ export default function LoginForm() {
 
           {/* Error Message */}
           {error && (
-            <p className="text-xs text-accent font-mono mt-2">
+            <p className="text-xs text-muted font-mono mt-2">
               {error}
             </p>
           )}
 
           {/* Submit Button */}
-          <button
+          <Button
             type="submit"
             disabled={isLoading}
-            className="w-full mt-4 py-3.5 rounded-xl bg-text text-bg font-mono text-xs tracking-wider uppercase font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 flex justify-center items-center gap-2"
+            loading={isLoading}
+            className="w-full mt-4 font-mono text-xs tracking-wider uppercase h-11"
           >
-            {isLoading ? (
-              <>
-                <span className="w-4 h-4 border-2 border-bg border-t-transparent rounded-full animate-spin"></span>
-                Verifying...
-              </>
-            ) : (
-              "[ SIGN IN ]"
-            )}
-          </button>
+            [ SIGN IN ]
+          </Button>
         </form>
       </div>
     </div>

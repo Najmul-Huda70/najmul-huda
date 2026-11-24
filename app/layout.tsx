@@ -3,11 +3,10 @@ import { Newsreader, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import Preloader from "@/components/layout/Preloader";
 import { Toaster } from "react-hot-toast";
 import "@/app/globals.css";
 import ContactSection from "@/components/pages/ContactSection";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 import "highlight.js/styles/github-dark.css";
 const serif = Newsreader({
   subsets: ["latin"],
@@ -50,14 +49,31 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Read theme cookie server-side — zero flash on page load
-  const reqHeaders = await headers();
-  const theme = (reqHeaders.get("x-theme") as "dark" | "light") ?? "dark";
+  const cookieStore = await cookies();
+  const theme = (cookieStore.get("portfolio-theme")?.value as "dark" | "light") || "dark";
 
   return (
-    <html lang="en" data-theme={theme} suppressHydrationWarning>
+    <html lang="en" data-theme={theme} className={theme} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const stored = localStorage.getItem('portfolio-theme');
+                const theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+              } catch (_) {}
+            `,
+          }}
+        />
+      </head>
       <body
-        className={`${serif.variable} ${sans.variable} ${mono.variable} grain-bg font-sans antialiased`}
+        className={`${serif.variable} ${sans.variable} ${mono.variable} font-sans antialiased`}
       >
         <Toaster
           position="bottom-right"
@@ -73,10 +89,11 @@ export default async function RootLayout({
           }}
         />
         <ThemeProvider initialTheme={theme}>
-          <Preloader />
           <Navbar />
-          <main>{children}</main>
-          <ContactSection />
+          <main className="w-full max-w-[1180px] mx-auto px-5 sm:px-[6%]">
+            {children}
+            <ContactSection />
+          </main>
           <Footer />
         </ThemeProvider>
       </body>

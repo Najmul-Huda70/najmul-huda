@@ -14,17 +14,18 @@ const SKILLS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="px-[6%] py-20 max-w-[1180px] mx-auto">
+    <section id="about" className="py-20">
       <div className="grid grid-cols-1 md:grid-cols-[0.85fr_1.15fr] gap-14 items-center">
         {/* LEFT — Photo card */}
         <RevealOnScroll delay={0.1}>
-          <div className="relative rounded-2xl overflow-hidden bg-surface2 aspect-[4/4.7]">
+          <div className="relative rounded-xl overflow-hidden bg-surface2 aspect-[4/4.7]">
             <Image
               src={profilePhoto}
-              alt="Profile photo"
+              alt="Profile photo of Najmul Huda"
               fill
+              sizes="(max-width: 768px) 100vw, 450px"
+              loading="lazy"
               className="object-cover grayscale contrast-125 brightness-90"
-              priority
             />
             <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute bottom-5 left-5 bg-accent text-[rgb(var(--accent-text))] rounded-xl px-4 py-2.5 shadow-lg">

@@ -58,7 +58,7 @@ export default function AdminCategories({ categories }: { categories: CategoryIt
             await addCategory(formData);
             setShowAddForm(false);
           }}
-          className="bg-surface/40 border border-accent/30 p-5 rounded-2xl space-y-4 font-sans"
+          className="bg-surface/40 border border-accent/30 p-5 rounded-xl space-y-4 font-sans"
         >
           <h4 className="font-mono text-xs text-accent uppercase tracking-wider">
             + New {activeType} category
@@ -123,7 +123,7 @@ export default function AdminCategories({ categories }: { categories: CategoryIt
 
       {/* Category List */}
       {filtered.length === 0 ? (
-        <div className="py-12 text-center border border-dashed border-border/40 rounded-2xl text-text3 font-mono text-xs">
+        <div className="py-12 text-center border border-dashed border-border/40 rounded-xl text-text3 font-mono text-xs">
           No categories found for {activeType}. Click button above to add one.
         </div>
       ) : (

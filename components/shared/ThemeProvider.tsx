@@ -44,6 +44,11 @@ export function ThemeProvider({
   useEffect(() => {
     if (!mounted) return;
     document.documentElement.setAttribute("data-theme", theme);
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
     // Persist in both localStorage AND cookie (for server-side reading)
     window.localStorage.setItem(STORAGE_KEY, theme);
     document.cookie = `${STORAGE_KEY}=${theme}; path=/; max-age=31536000; SameSite=Lax`;

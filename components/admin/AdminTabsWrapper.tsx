@@ -19,7 +19,7 @@ import AdminResume from "@/components/admin/AdminResume";
 import { FolderKanban, BookOpen, Tag, FileText } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AdminLinkBtn } from "@/components/ui/ActionBtn";
-import DeleteWorkBtn from "./deleteWorkBtn";
+import DeleteProjectBtn from "./deleteProjectBtn";
 
 interface AdminTabsWrapperProps {
   works: Work[];
@@ -72,7 +72,7 @@ export default function AdminTabsWrapper({
     <div className="space-y-8 font-sans">
       {/* Tab navigation */}
       <div className="flex justify-start border-b border-border/40 pb-4 overflow-x-auto scrollbar-none">
-        <div className="inline-flex items-center gap-2 bg-surface/40 p-1.5 rounded-2xl border border-border/60 backdrop-blur-md">
+        <div className="inline-flex items-center gap-2 bg-surface/40 p-1.5 rounded-xl border border-border/60 backdrop-blur-md">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -129,11 +129,11 @@ export default function AdminTabsWrapper({
                 <p className="font-mono text-xs text-text3">
                   Total Works: {works.length}
                 </p>
-                <AdminLinkBtn href="/admin/work/add" label="Add Work" variant="pill" />
+                <AdminLinkBtn href="/admin/projects/add" label="Add Project" variant="pill" />
               </div>
 
               {works.length === 0 ? (
-                <div className="py-16 sm:py-20 text-center border border-dashed border-border/40 rounded-2xl">
+                <div className="py-16 sm:py-20 text-center border border-dashed border-border/40 rounded-xl">
                   <p className="font-mono text-xs text-text3">[ 00 / 00 ]</p>
                   <h3 className="text-base text-text font-medium mt-2">
                     No works   found in database
@@ -176,7 +176,7 @@ export default function AdminTabsWrapper({
                         </div>
                         <div className="min-w-0">
                           <Link
-                            href={`/work/${work._id}`}
+                            href={`/projects/${work._id}`}
                             target="_blank"
                             className="font-medium text-text hover:text-accent truncate text-sm sm:text-base block transition-colors"
                             title="View live work page"
@@ -205,12 +205,12 @@ export default function AdminTabsWrapper({
 
                         <div className="flex items-center gap-2.5 md:hidden">
                           <Link
-                            href={`/admin/work/edit/${work._id}`}
+                            href={`/admin/projects/edit/${work._id}`}
                             className="font-mono text-[11px] text-text2 hover:text-accent border border-border/80 hover:border-accent/40 bg-surface/40 px-3 py-1 rounded transition-all"
                           >
                             Edit
                           </Link>
-                          <DeleteWorkBtn
+                          <DeleteProjectBtn
                             _id={work?._id?.toString() || ""}
                             projectTitle={work.title}
                           />
@@ -219,12 +219,12 @@ export default function AdminTabsWrapper({
 
                       <div className="hidden md:flex items-center justify-end gap-3">
                         <Link
-                          href={`/admin/work/edit/${work._id}`}
+                          href={`/admin/projects/edit/${work._id}`}
                           className="font-mono text-[11px] text-text2 hover:text-accent border border-border/80 hover:border-accent/40 bg-surface/40 px-3 py-1 rounded transition-all"
                         >
                           Edit
                         </Link>
-                        <DeleteWorkBtn
+                        <DeleteProjectBtn
                           _id={work?._id?.toString() || ""}
                           projectTitle={work.title}
                         />

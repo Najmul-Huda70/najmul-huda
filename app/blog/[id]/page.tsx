@@ -86,7 +86,7 @@ return (
       </Link>
  
       {heroImages.length > 0 && (
-        <div className="relative w-full h-[280px] sm:h-[360px] md:h-[420px] rounded-2xl overflow-hidden mb-6">
+        <div className="relative w-full h-[280px] sm:h-[360px] md:h-[420px] rounded-xl overflow-hidden mb-6">
           <HeroSlider images={heroImages} title={post.title} />
         </div>
       )}
@@ -151,7 +151,7 @@ return (
                 <Link
                   key={rel._id}
                   href={`/blog/${rel._id}`}
-                  className="group bg-surface/30 border border-border/60 hover:border-accent/40 p-5 rounded-2xl transition-all"
+                  className="group bg-surface/30 border border-border/60 hover:border-accent/40 p-5 rounded-xl transition-all"
                 >
                   <span className="font-mono text-[10px] text-accent uppercase font-semibold">
                     {rel.category}

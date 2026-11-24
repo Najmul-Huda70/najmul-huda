@@ -42,7 +42,7 @@ export default function DeleteWorkBtn({
 
   const modal = (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-      <div className="w-full max-w-sm bg-surface border border-border p-8 rounded-2xl shadow-xl text-center flex flex-col items-center">
+      <div className="w-full max-w-sm bg-surface border border-border p-8 rounded-xl shadow-xl text-center flex flex-col items-center">
         <div className="mb-6">
           <p className="font-mono text-[10px] tracking-[2px] text-text2 uppercase mb-3">
             [ DANGER ZONE ]

@@ -213,7 +213,7 @@ function SkillsManager({
             await addSkillItem(formData);
             setShowAddForm(false);
           }}
-          className="bg-surface/40 border border-accent/30 p-5 rounded-2xl space-y-4"
+          className="bg-surface/40 border border-accent/30 p-5 rounded-xl space-y-4"
         >
           <h4 className="font-mono text-xs text-accent uppercase tracking-wider">
             + Add New Skill Item
@@ -420,7 +420,7 @@ function EducationManager({
             await addEducation(formData);
             setShowAddForm(false);
           }}
-          className="bg-surface/40 border border-accent/30 p-5 rounded-2xl space-y-4"
+          className="bg-surface/40 border border-accent/30 p-5 rounded-xl space-y-4"
         >
           <h4 className="font-mono text-xs text-accent uppercase tracking-wider">
             + Add Education Journey Entry
@@ -572,7 +572,7 @@ function ExperienceManager({
             await addExperience(formData);
             setShowAddForm(false);
           }}
-          className="bg-surface/40 border border-accent/30 p-5 rounded-2xl space-y-4"
+          className="bg-surface/40 border border-accent/30 p-5 rounded-xl space-y-4"
         >
           <h4 className="font-mono text-xs text-accent uppercase tracking-wider">
             + Add Experience Journey Entry
@@ -724,7 +724,7 @@ function CertificatesManager({
             await addCertificate(formData);
             setShowAddForm(false);
           }}
-          className="bg-surface/40 border border-accent/30 p-5 rounded-2xl space-y-4"
+          className="bg-surface/40 border border-accent/30 p-5 rounded-xl space-y-4"
         >
           <h4 className="font-mono text-xs text-accent uppercase tracking-wider">
             + Add Certificate Entry (Latest first)
@@ -866,7 +866,7 @@ function StatsManager({
             await addStatItem(formData);
             setShowAddForm(false);
           }}
-          className="bg-surface/40 border border-accent/30 p-5 rounded-2xl space-y-4"
+          className="bg-surface/40 border border-accent/30 p-5 rounded-xl space-y-4"
         >
           <h4 className="font-mono text-xs text-accent uppercase tracking-wider">
             + Add New Stat

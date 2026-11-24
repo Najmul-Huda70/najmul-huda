@@ -46,7 +46,7 @@ export default async function AddWorkPage() {
 
       <form
         action={createWork}
-        className="space-y-6 bg-surface/30 border border-border/60 p-6 sm:p-8 rounded-2xl backdrop-blur-sm"
+        className="space-y-6 bg-surface/30 border border-border/60 p-6 sm:p-8 rounded-xl backdrop-blur-sm"
       >
         {/* Title */}
         <div className="space-y-1.5">

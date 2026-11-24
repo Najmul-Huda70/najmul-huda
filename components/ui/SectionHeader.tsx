@@ -21,14 +21,14 @@ export function SectionHeader({
 
   return (
     <RevealOnScroll className={`flex flex-col gap-2 mb-10 ${alignClass}`}>
-      <p className="font-mono text-[11px] tracking-[2.5px] text-accent uppercase">
+      <p className="font-mono text-[11px] tracking-[2.5px] text-muted uppercase font-semibold">
         {badge}
       </p>
       <h1 className={`font-serif italic ${titleSize} text-text leading-tight`}>
         {title}
       </h1>
       {subtitle && (
-        <p className="text-text2 text-sm sm:text-base max-w-[560px] font-sans leading-relaxed mt-1">
+        <p className="text-muted text-sm sm:text-base max-w-[560px] font-sans leading-relaxed mt-1">
           {subtitle}
         </p>
       )}

@@ -27,7 +27,7 @@ export default function ExperienceSection({ items }: { items: ExperienceItem[] }
             </div>
 
             {/* Content card */}
-            <div className="bg-surface/30 border border-border/60 rounded-2xl p-6 hover:border-accent/40 transition-colors backdrop-blur-sm">
+            <div className="bg-surface/30 border border-border/60 rounded-xl p-6 hover:border-accent/40 transition-colors backdrop-blur-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="font-mono text-xs tracking-wider text-accent px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
                   {item.period}

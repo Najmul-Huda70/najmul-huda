@@ -15,7 +15,7 @@ export default function TopWorkSkeleton() {
         {Array.from({ length: 3 }).map((_, i) => (
           <div
             key={i}
-            className="bg-surface border border-border rounded-2xl overflow-hidden"
+            className="bg-surface border border-border rounded-xl overflow-hidden"
           >
             <div className="relative h-[170px] bg-surface2/40">
               <div className="absolute top-3 left-3 h-5 w-16 rounded-full bg-border/40" />

@@ -2,8 +2,11 @@
 
 import { signUp } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 export default function RegisterForm() {
   const router = useRouter();
@@ -54,15 +57,15 @@ export default function RegisterForm() {
 
   return (
     <div className="min-h-screen flex justify-center items-center px-4">
-      <div className="w-full max-w-md mx-auto bg-surface border border-border p-8 rounded-2xl">
+      <div className="w-full max-w-md mx-auto bg-card border border-border p-8 rounded-xl shadow-sm">
         <div className="mb-8">
-          <p className="font-mono text-[10px] tracking-[2px] text-accent uppercase mb-2">
+          <p className="font-mono text-[10px] tracking-[2px] text-muted uppercase mb-2">
             [ REGISTRATION ]
           </p>
           <h2 className="font-serif italic text-3xl text-text">
             Create an account.
           </h2>
-          <p className="text-text2 text-xs mt-1">
+          <p className="text-muted text-xs mt-1">
             Fill in your details to get started.
           </p>
         </div>
@@ -70,53 +73,52 @@ export default function RegisterForm() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Name Input */}
           <div className="space-y-1.5">
-            <label className="font-mono text-[11px] tracking-wider text-text2 uppercase block">
+            <label className="font-mono text-[11px] tracking-wider text-muted uppercase block">
               Full Name
             </label>
-            <input
+            <Input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Najmul Huda"
-              className="w-full bg-surface2/40 border border-border/80 rounded-xl px-4 py-3 text-sm text-text placeholder:text-text3 focus:outline-none focus:border-accent transition-all font-sans"
             />
           </div>
 
           {/* Email Input */}
           <div className="space-y-1.5">
-            <label className="font-mono text-[11px] tracking-wider text-text2 uppercase block">
+            <label className="font-mono text-[11px] tracking-wider text-muted uppercase block">
               Email Address
             </label>
-            <input
+            <Input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full bg-surface2/40 border border-border/80 rounded-xl px-4 py-3 text-sm text-text placeholder:text-text3 focus:outline-none focus:border-accent transition-all font-sans"
             />
           </div>
 
           {/* Password Input */}
           <div className="space-y-1.5">
-            <label className="font-mono text-[11px] tracking-wider text-text2 uppercase block">
+            <label className="font-mono text-[11px] tracking-wider text-muted uppercase block">
               Password
             </label>
             <div className="relative flex items-center">
-              <input
+              <Input
                 type={showPassword ? "text" : "password"}
                 required
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-surface2/40 border border-border/80 rounded-xl px-4 py-3 pr-12 text-sm text-text placeholder:text-text3 focus:outline-none focus:border-accent transition-all font-sans"
+                className="pr-12"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 text-text3 hover:text-text transition-colors focus:outline-none p-1"
+                className="absolute right-3.5 text-muted hover:text-text transition-colors focus:outline-none p-1"
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
                   <svg
@@ -160,49 +162,42 @@ export default function RegisterForm() {
 
           {/* Confirm Password Input */}
           <div className="space-y-1.5">
-            <label className="font-mono text-[11px] tracking-wider text-text2 uppercase block">
+            <label className="font-mono text-[11px] tracking-wider text-muted uppercase block">
               Confirm Password
             </label>
-            <input
+            <Input
               type={showPassword ? "text" : "password"}
               required
               minLength={8}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full bg-surface2/40 border border-border/80 rounded-xl px-4 py-3 text-sm text-text placeholder:text-text3 focus:outline-none focus:border-accent transition-all font-sans"
             />
           </div>
 
           {/* Error Message */}
           {error && (
-            <p className="text-xs text-accent font-mono mt-2">{error}</p>
+            <p className="text-xs text-muted font-mono mt-2">{error}</p>
           )}
 
           {/* Submit Button */}
-          <button
+          <Button
             type="submit"
             disabled={isLoading}
-            className="w-full mt-4 py-3.5 rounded-xl bg-text text-bg font-mono text-xs tracking-wider uppercase font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 flex justify-center items-center gap-2"
+            loading={isLoading}
+            className="w-full mt-4 font-mono text-xs tracking-wider uppercase h-11"
           >
-            {isLoading ? (
-              <>
-                <span className="w-4 h-4 border-2 border-bg border-t-transparent rounded-full animate-spin"></span>
-                Creating account...
-              </>
-            ) : (
-              "[ CREATE ACCOUNT ]"
-            )}
-          </button>
+            [ CREATE ACCOUNT ]
+          </Button>
 
-          <p className="text-center text-text3 text-xs font-sans mt-2">
+          <p className="text-center text-muted text-xs font-sans mt-2">
             Already have an account?{" "}
-            <a
+            <Link
               href="/login"
-              className="text-accent hover:underline font-medium"
+              className="text-text underline hover:opacity-80 font-medium"
             >
               Sign in
-            </a>
+            </Link>
           </p>
         </form>
       </div>

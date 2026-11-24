@@ -1,11 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { X, Download } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
-export default function ResumeButton({ resumeUrl }: { resumeUrl: string }) {
+export default function ResumeButton({
+  resumeUrl,
+  className,
+  label = "Résumé ↗",
+}: {
+  resumeUrl: string;
+  className?: string;
+  label?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -28,10 +37,14 @@ export default function ResumeButton({ resumeUrl }: { resumeUrl: string }) {
   return (
     <>
       <button
+        type="button"
         onClick={() => setOpen(true)}
-        className="px-6 py-3 rounded-full text-sm font-medium border border-border text-text hover:border-accent hover:text-accent transition-colors"
+        className={
+          className ||
+          "px-6 py-3 rounded-full text-sm font-medium border border-border text-text hover:border-text transition-colors"
+        }
       >
-        Résumé ↗
+        {label}
       </button>
 
       {mounted &&
@@ -56,7 +69,7 @@ export default function ResumeButton({ resumeUrl }: { resumeUrl: string }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 12, scale: 0.98 }}
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative w-full max-w-3xl h-[85vh] bg-surface border border-border rounded-2xl overflow-hidden flex flex-col shadow-2xl"
+                  className="relative w-full max-w-3xl h-[85vh] bg-surface border border-border rounded-xl overflow-hidden flex flex-col shadow-2xl"
                 >
                   {/* Header */}
                   <div className="flex items-center justify-between px-5 py-3.5 border-b border-border/60 shrink-0">
@@ -64,14 +77,14 @@ export default function ResumeButton({ resumeUrl }: { resumeUrl: string }) {
                       Résumé
                     </span>
                     <div className="flex items-center gap-2">
-                      <a
+                      <Link
                         href={resumeUrl}
                         download
                         className="flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full bg-accent text-[rgb(var(--accent-text))] hover:opacity-90 transition-opacity"
                       >
                         <Download size={13} />
                         Download
-                      </a>
+                      </Link>
                       <button
                         onClick={() => setOpen(false)}
                         aria-label="Close"

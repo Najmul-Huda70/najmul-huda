@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useCallback } from "react";
+import Image from "next/image";
 import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { Upload, X, ImageIcon } from "lucide-react";
@@ -137,8 +138,13 @@ export default function ImageUploader({
                   </div>
                 ) : (
                   <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={img.url} alt="" className="w-full h-full object-cover" />
+                    <Image
+                      src={img.url}
+                      alt=""
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
                     <motion.button
                       type="button"
                       onClick={() => removeImage(img.id)}

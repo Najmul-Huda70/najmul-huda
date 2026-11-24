@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: ["class"],
+  darkMode: ["class", '[data-theme="dark"]'],
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -9,16 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "rgb(var(--bg) / <alpha-value>)",
-        surface: "rgb(var(--surface) / <alpha-value>)",
-        surface2: "rgb(var(--surface2) / <alpha-value>)",
-        border: "rgb(var(--border) / <alpha-value>)",
-        text: "rgb(var(--text) / <alpha-value>)",
-        text2: "rgb(var(--text2) / <alpha-value>)",
-        text3: "rgb(var(--text3) / <alpha-value>)",
-        accent: "rgb(var(--accent) / <alpha-value>)",
-        primary: "rgb(var(--primary) / <alpha-value>)",
-        "primary-text": "rgb(var(--primary-text) / <alpha-value>)",
+        bg: "var(--bg)",
+        card: "var(--card)",
+        border: "var(--border)",
+        text: "var(--text)",
+        muted: "var(--muted)",
+        "btn-bg": "var(--btn-bg)",
+        "btn-text": "var(--btn-text)",
+        "btn-hover": "var(--btn-hover)",
+
+        surface: "var(--surface)",
+        surface2: "var(--surface2)",
+        text2: "var(--text2)",
+        text3: "var(--text3)",
+        accent: "var(--accent)",
+        "accent-text": "var(--accent-text)",
+        primary: "var(--primary)",
+        "primary-text": "var(--primary-text)",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "serif"],
@@ -40,11 +47,10 @@ const config: Config = {
       },
     },
   },
-   screens: {
-      xxs: "360px",
-      xs: "400px",
-    },
+  screens: {
+    xxs: "360px",
+    xs: "400px",
+  },
   plugins: [],
- 
 };
 export default config;

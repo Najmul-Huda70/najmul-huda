@@ -1,76 +1,96 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SITE } from "@/lib/site-config";
-import ParticleHeroImage from "@/components/shared/ParticleCanvas";
-import { SlideUp, FadeIn } from "@/components/ui/MotionWrapper";
 import ResumeButton from "../shared/ResumeModal";
+import { MailIcon, LinkedinIcon, GithubIcon } from "@/components/shared/SocialIcons";
+import RotatingHeadline from "./RotatingHeadline";
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="flex flex-col-reverse md:grid md:grid-cols-[1.1fr_1fr] gap-10 items-center px-[6%] md:pt-16 md:pb-10 max-w-[1180px] mx-auto min-h-[78vh]"
+      className="flex items-center justify-center min-h-[calc(100vh-80px)] py-12"
+      aria-label="Introduction"
     >
-      <div>
-        <SlideUp delay={0.05}>
-          <div className="font-mono text-[11px] tracking-[2px] text-text3 mb-2">
-            {SITE.location}
-          </div>
-        </SlideUp>
-
-        <SlideUp delay={0.12}>
-          <div className="font-mono text-[11px] tracking-[2px] text-accent mb-2">
-            {SITE.role}
-          </div>
-        </SlideUp>
-
-        <SlideUp delay={0.2}>
-          <h1 className="font-serif italic text-[clamp(44px,6vw,72px)] leading-[1.05] my-4 tracking-[-1px]">
-            {SITE.name.split(" ")[0]}
-            <br />
-            {SITE.name.split(" ").slice(1).join(" ")}
-          </h1>
-        </SlideUp>
-
-        <SlideUp delay={0.28}>
-          <p className="text-[16px] text-text2 max-w-[440px] leading-[1.7] mb-8">
-            MERN-stack Developer building fast, reliable web apps — and solving
-            algorithmic problems. Studying CSE, 1x ICPC Dhaka Regional, 2x IUPC.
-          </p>
-        </SlideUp>
-
-        <SlideUp delay={0.36}>
-          <div className="flex gap-3 flex-wrap mb-10">
-            <Link
-              href="/work"
-              className="px-6 py-3 rounded-full text-sm font-medium bg-primary text-primary-text hover:opacity-85 transition-opacity"
-            >
-              View work
-            </Link>
-            <Link
-              href="/#contact"
-              className="px-6 py-3 rounded-full text-sm font-medium border border-accent text-accent hover:bg-accent/10 transition-all"
-            >
-              Get in touch
-            </Link>
-           <ResumeButton resumeUrl={SITE.resumeUrl} />
-          </div>
-        </SlideUp>
-
-        <SlideUp delay={0.44}>
-          <Link
-            href="/work"
-            className="text-[13px] text-text3 border-b border-border pb-0.5 hover:text-text hover:border-text transition-colors"
-          >
-            View my case studies
-          </Link>
-        </SlideUp>
-      </div>
-
-      <FadeIn delay={0.3} className="w-full flex justify-center">
-        <div className="relative w-full max-w-[420px] h-[420px] md:h-[500px] rounded-2xl overflow-hidden">
-          <ParticleHeroImage />
+      <div className="w-full max-w-xl mx-auto flex flex-col items-center text-center">
+        {/* 1. Top: Small size image box */}
+        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-border bg-card shrink-0 shadow-sm mb-5">
+          <Image
+            src="/image/najmul2.png"
+            alt={`Portrait of ${SITE.name}`}
+            fill
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 640px) 96px, 112px"
+            className="object-cover object-top"
+          />
         </div>
-      </FadeIn>
+
+        {/* 2. Name */}
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-text leading-tight mb-2 select-text">
+          {SITE.name}
+        </h1>
+
+        {/* 3. Designation */}
+        <p className="text-base sm:text-lg text-text/80 font-medium mb-3 select-text">
+          Full Stack Developer / B.Sc in CSE
+        </p>
+
+        {/* 4. Bio (5 lines changing every 5s with typewriter effect) */}
+        <RotatingHeadline />
+
+        {/* 5. 1 Line Social Links: Email, LinkedIn, GitHub */}
+        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-7 text-xs sm:text-sm text-text/90 mb-8">
+          {/* Email */}
+          <Link
+            href={`mailto:${SITE.email}`}
+            className="flex items-center gap-2 group text-muted hover:text-text transition-colors select-text"
+            aria-label={`Send email to ${SITE.email}`}
+          >
+            <MailIcon size={17} aria-hidden="true" />
+            <span className="font-sans break-all">{SITE.email}</span>
+          </Link>
+
+          {/* LinkedIn */}
+          <Link
+            href={SITE.social.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 group text-muted hover:text-text transition-colors select-text"
+            aria-label="Visit LinkedIn Profile"
+          >
+            <LinkedinIcon size={17} aria-hidden="true" />
+            <span className="font-sans">LinkedIn</span>
+          </Link>
+
+          {/* GitHub */}
+          <Link
+            href={SITE.social.github}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 group text-muted hover:text-text transition-colors select-text"
+            aria-label="Visit GitHub Profile"
+          >
+            <GithubIcon size={17} aria-hidden="true" />
+            <span className="font-sans">GitHub</span>
+          </Link>
+        </div>
+
+        {/* 6. Action Links: Project and Resume */}
+        <div className="flex items-center justify-center gap-8 text-sm font-medium">
+          <Link
+            href="/projects"
+            className="text-text border-b border-text/60 pb-0.5 hover:border-text hover:opacity-80 transition-all font-sans"
+          >
+            View Project
+          </Link>
+          <ResumeButton
+            resumeUrl={SITE.resumeUrl}
+            label="Resume"
+            className="text-text border-b border-text/60 pb-0.5 hover:border-text hover:opacity-80 transition-all font-sans cursor-pointer bg-transparent"
+          />
+        </div>
+      </div>
     </section>
   );
 }

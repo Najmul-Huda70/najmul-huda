@@ -1,12 +1,12 @@
 import Link from "next/link";
-import WorkCard from "@/components/pages/WorkCard";
+import ProjectCard from "@/components/pages/ProjectCard";
 import { getWorks } from "@/lib/action";
 import { MoveRight } from "lucide-react";
-import TopWorkSkeleton from "@/components/pages/TopWorkSkeleton";
+import TopProjectsSkeleton from "@/components/pages/TopProjectsSkeleton";
 import { Suspense } from "react";
 import { RevealOnScroll, StaggerContainer, StaggerItem } from "@/components/ui/MotionWrapper";
 
-export default async function TopWork() {
+export default async function TopProjects() {
   const allWorks = await getWorks();
   const works = allWorks
     .filter((w) => w.featured)
@@ -14,25 +14,25 @@ export default async function TopWork() {
   const hasWorks = works.length > 0;
 
   return (
-    <Suspense fallback={<TopWorkSkeleton />}>
-      <section id="work" className="px-[6%] py-20 max-w-[1180px] mx-auto">
+    <Suspense fallback={<TopProjectsSkeleton />}>
+      <section id="projects" className="py-20">
         <RevealOnScroll>
-          <div className="font-mono text-[11px] tracking-[2px] text-accent mb-2">
+          <div className="font-mono text-[11px] tracking-[2px] text-muted mb-2 uppercase font-semibold">
             [ CASE STUDIES ]
           </div>
           <div className="flex items-end justify-between gap-4 my-4">
-            <h2 className="font-serif italic text-[clamp(38px,6vw,58px)]">
-              The work.
+            <h2 className="font-serif italic text-[clamp(38px,6vw,58px)] text-text">
+              The projects.
             </h2>
             <Link
-              href="/work"
-              className="flex items-center gap-1.5 whitespace-nowrap font-mono text-xs tracking-wider text-text2 hover:text-accent transition-colors mb-2 group"
+              href="/projects"
+              className="flex items-center gap-1.5 whitespace-nowrap font-mono text-xs tracking-wider text-muted hover:text-text transition-colors mb-2 group"
             >
               <MoveRight size={14} className="group-hover:translate-x-1 transition-transform" />
               View all
             </Link>
           </div>
-          <p className="text-text2 text-[15px] max-w-[520px] mb-10">
+          <p className="text-muted text-[15px] max-w-[520px] mb-10 font-sans">
             A selection of the projects I&apos;m proudest of — full-stack apps,
             competitive-programming tools, and open-source work.
           </p>
@@ -40,8 +40,8 @@ export default async function TopWork() {
 
         {!hasWorks ? (
           <RevealOnScroll delay={0.2}>
-            <div className="flex flex-col items-center justify-center py-16 border border-dashed border-accent/20 rounded-lg text-center px-4">
-              <p className="font-mono text-[11px] tracking-[1px] text-accent mb-2">
+            <div className="flex flex-col items-center justify-center py-16 border border-dashed border-border rounded-xl text-center px-4 bg-card">
+              <p className="font-mono text-[11px] tracking-[1px] text-muted mb-2">
                 [ 00 / 00 ]
               </p>
               <h3 className="text-base text-text font-medium font-mono">
@@ -53,7 +53,7 @@ export default async function TopWork() {
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
             {works.map((work, i) => (
               <StaggerItem key={work._id}>
-                <WorkCard work={work} index={i} />
+                <ProjectCard work={work} index={i} />
               </StaggerItem>
             ))}
           </StaggerContainer>

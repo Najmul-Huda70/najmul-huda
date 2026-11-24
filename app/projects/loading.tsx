@@ -38,7 +38,7 @@ export default function WorkLoading() {
               {Array.from({ length: 3 }).map((_, cardIdx) => (
                 <div
                   key={cardIdx}
-                  className="rounded-2xl border border-border/60 overflow-hidden bg-surface/10"
+                  className="rounded-xl border border-border/60 overflow-hidden bg-surface/10"
                 >
                   {/* Image */}
                   <div className="skeleton h-[200px] rounded-none" />

@@ -26,7 +26,7 @@ export default function AdminBlogList({ blogs }: { blogs: BlogPost[] }) {
 
       {/* Blog list */}
       {blogs.length === 0 ? (
-        <div className="py-16 text-center border border-dashed border-border/40 rounded-2xl font-mono text-xs text-text3">
+        <div className="py-16 text-center border border-dashed border-border/40 rounded-xl font-mono text-xs text-text3">
           No blog posts found in database. Click button above to write your first article.
         </div>
       ) : (

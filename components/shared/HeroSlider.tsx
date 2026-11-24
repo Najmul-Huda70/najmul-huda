@@ -41,7 +41,7 @@ export default function HeroSlider({
   }
 
   return (
-<div className="group relative w-full aspect-[21/9] sm:aspect-[2.2/1] overflow-hidden rounded-2xl bg-surface2">      {" "}
+<div className="group relative w-full aspect-[21/9] sm:aspect-[2.2/1] overflow-hidden rounded-xl bg-surface2">      {" "}
       <AnimatePresence initial={false} custom={direction} mode="popLayout">
         <motion.div
           key={index}

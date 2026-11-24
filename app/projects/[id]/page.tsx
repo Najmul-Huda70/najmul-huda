@@ -35,14 +35,14 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const work = await getWorkById(id);
-  if (!work) return { title: "Work Not Found" };
+  if (!work) return { title: "Project Not Found" };
   return {
-    title: `${work.title} | Work`,
+    title: `${work.title} | Projects`,
     description: work.short_description,
   };
 }
 
-export default async function WorkDetailPage({ params }: PageProps) {
+export default async function ProjectDetailPage({ params }: PageProps) {
   const { id } = await params;
   const work = await getWorkById(id);
 
@@ -66,15 +66,15 @@ export default async function WorkDetailPage({ params }: PageProps) {
       {/* ===== HERO — contained within the page column, not full-bleed ===== */}
       <div className="px-[5%] sm:px-[6%] max-w-[1180px] mx-auto pt-6">
         <Link
-          href="/work"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-text2 mb-4"
+          href="/projects"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-muted mb-4 hover:text-text transition-colors"
         >
           <ArrowLeft size={14} />
-          <span>Back to Work</span>
+          <span>Back to Projects</span>
         </Link>
 
         {heroImages.length > 0 && (
-          <div className="relative w-full h-[280px] sm:h-[360px] md:h-[420px] rounded-2xl overflow-hidden mb-6">
+          <div className="relative w-full h-[280px] sm:h-[360px] md:h-[420px] rounded-xl overflow-hidden mb-6">
             <HeroSlider images={heroImages} title={work.title} />
           </div>
         )}
@@ -132,9 +132,9 @@ export default async function WorkDetailPage({ params }: PageProps) {
         )}
 
         {relatedWorks.length > 0 && (
-          <section className="mt-16 pt-12 border-t border-border/40">
-            <p className="font-mono text-[10px] tracking-[2px] text-accent uppercase mb-4">
-              [ RELATED WORK ]
+          <section className="mt-16 pt-12 border-t border-border">
+            <p className="font-mono text-[10px] tracking-[2px] text-muted uppercase mb-4 font-semibold">
+              [ RELATED PROJECTS ]
             </p>
             <h2 className="font-serif italic text-2xl text-text mb-6">
               More projects you might like
@@ -143,13 +143,13 @@ export default async function WorkDetailPage({ params }: PageProps) {
               {relatedWorks.map((rel) => (
                 <Link
                   key={rel._id}
-                  href={`/work/${rel._id}`}
-                  className="group bg-surface/30 border border-border/60 hover:border-accent/40 p-5 rounded-2xl transition-all"
+                  href={`/projects/${rel._id}`}
+                  className="group bg-card border border-border hover:border-text p-5 rounded-xl transition-all"
                 >
-                  <span className="font-mono text-[10px] text-accent uppercase font-semibold">
+                  <span className="font-mono text-[10px] text-muted uppercase font-semibold">
                     {rel.category}
                   </span>
-                  <h3 className="font-serif italic text-lg text-text group-hover:text-accent transition-colors mt-2">
+                  <h3 className="font-serif italic text-lg text-text group-hover:opacity-80 transition-opacity mt-2">
                     {rel.title}
                   </h3>
                 </Link>

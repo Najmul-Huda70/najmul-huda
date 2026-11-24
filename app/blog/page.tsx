@@ -18,7 +18,7 @@ export default async function BlogPage() {
   ]);
 
   return (
-    <main className="min-h-screen px-[6%] py-12 sm:py-16 max-w-[1180px] mx-auto">
+    <main className="min-h-screen py-12 sm:py-16">
       <SectionHeader
         badge="[ ARTICLES & INSIGHTS ]"
         title="Writing & Thoughts."

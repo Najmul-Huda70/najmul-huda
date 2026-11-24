@@ -18,7 +18,7 @@ export default async function TopBlog() {
 
   return (
     <Suspense fallback={<TopBlogSkeleton />}>
-      <section id="blog" className="px-[6%] py-20 max-w-[1180px] mx-auto">
+      <section id="blog" className="py-20">
         <RevealOnScroll>
           <div className="font-mono text-[11px] tracking-[2px] text-accent mb-2">
             [ WRITING ]

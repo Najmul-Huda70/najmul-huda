@@ -69,7 +69,7 @@ export default function SkillsSection({ skills }: { skills: SkillItem[] }) {
     <div className="space-y-10 py-6">
       {/* Category filter tabs */}
       <div className="flex justify-center">
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 bg-surface2/80 border border-border/40 p-1.5 rounded-2xl backdrop-blur-md">
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 bg-surface2/80 border border-border/40 p-1.5 rounded-xl backdrop-blur-md">
           <button
             onClick={() => setActiveTab("All")}
             className={`px-4 py-1.5 text-xs rounded-xl transition-all font-medium ${
@@ -114,7 +114,7 @@ export default function SkillsSection({ skills }: { skills: SkillItem[] }) {
           return (
             <div
               key={cat}
-              className="bg-surface/60 border border-border rounded-2xl p-6 hover:border-accent/30 transition-all duration-300 shadow-xl backdrop-blur-sm"
+              className="bg-surface/60 border border-border rounded-xl p-6 hover:border-accent/30 transition-all duration-300 shadow-xl backdrop-blur-sm"
             >
               {/* Category Header */}
               <div className="flex items-center gap-3.5 mb-6 pb-4 border-b border-border/20">

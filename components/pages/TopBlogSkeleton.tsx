@@ -15,7 +15,7 @@ export default function TopBlogSkeleton() {
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-2xl border border-border/60 overflow-hidden bg-surface/10"
+            className="rounded-xl border border-border/60 overflow-hidden bg-surface/10"
           >
             <div className="h-[170px] bg-surface2/40" />
             <div className="px-5 py-5 flex flex-col gap-2.5">

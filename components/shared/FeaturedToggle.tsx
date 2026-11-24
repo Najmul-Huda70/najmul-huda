@@ -26,16 +26,14 @@ export default function FeaturedToggle({
       className={`font-mono text-[10px] px-2.5 py-1 rounded-full border transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-wait
         ${
           featured
-            ? "text-accent bg-accent/10 border-accent/30 hover:bg-accent/20 hover:border-accent/50"
-            : "text-text3 bg-surface2/20 border-border/40 hover:border-border/80 hover:text-text2"
+            ? "text-[var(--btn-text)] bg-[var(--btn-bg)] border-[var(--btn-bg)]"
+            : "text-muted bg-surface2 border-border hover:border-text/50 hover:text-text"
         }`}
     >
       <span className="flex items-center gap-1.5">
         <span
           className={`w-1.5 h-1.5 rounded-full ${
-            featured
-              ? "bg-accent shadow-[0_0_6px_rgb(var(--accent)/0.6)]"
-              : "bg-text3/50"
+            featured ? "bg-[var(--btn-text)]" : "bg-muted"
           }`}
         />
         {isPending ? "..." : featured ? "YES" : "NO"}

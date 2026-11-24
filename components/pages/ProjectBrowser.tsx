@@ -2,18 +2,20 @@
 
 import { useMemo, useState } from "react";
 import type { Work, CategoryItem } from "@/models/types";
-import WorkCard from "@/components/pages/WorkCard";
+import ProjectCard from "@/components/pages/ProjectCard";
 import { useSession } from "@/lib/auth-client";
 import EmptyState from "@/components/shared/EmptyState";
 import { motion, AnimatePresence } from "framer-motion";
 import { AdminLinkBtn } from "@/components/ui/ActionBtn";
+import { SearchInput } from "@/components/ui/search-input";
+import { FilterPills } from "@/components/ui/filter-pills";
 
-interface WorkBrowserProps {
+interface ProjectBrowserProps {
   works: Work[];
   categories: CategoryItem[];
 }
 
-export default function WorkBrowser({ works, categories }: WorkBrowserProps) {
+export default function ProjectBrowser({ works, categories }: ProjectBrowserProps) {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const { data: session } = useSession();
@@ -32,76 +34,55 @@ export default function WorkBrowser({ works, categories }: WorkBrowserProps) {
     });
   }, [works, query, activeCategory]);
 
+  const filterItems = useMemo(() => {
+    return [
+      { id: "all", label: "All Categories", count: works.length },
+      ...categories.map((c) => ({
+        id: c.slug,
+        label: c.label,
+        count: works.filter((w) => w.category?.toLowerCase() === c.slug.toLowerCase()).length,
+      })),
+    ];
+  }, [categories, works]);
+
   return (
     <div className="space-y-10">
       {/* Controls */}
-      <div className="border-b border-border/40 pb-6 space-y-4">
+      <div className="border-b border-border pb-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <input
-              type="text"
+            <SearchInput
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search work..."
-              className="w-full sm:w-64 bg-surface2/40 border border-border/60 rounded-full pl-5 pr-9 py-2.5 text-xs text-text placeholder:text-text3 focus:outline-none focus:border-accent/60 transition-colors font-sans"
+              onClear={() => setQuery("")}
+              placeholder="Search projects..."
             />
-            {query && (
-              <button
-                onClick={() => setQuery("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text3 hover:text-accent transition-colors text-sm"
-              >
-                ×
-              </button>
-            )}
           </div>
 
           <div className="flex items-center justify-between gap-4">
-            <div className="font-mono text-[11px] text-text3">
+            <div className="font-mono text-xs text-muted">
               {filteredWorks.length}{" "}
               {filteredWorks.length === 1 ? "project" : "projects"}
             </div>
             {isAdmin && (
               <AdminLinkBtn
-                href="/admin/work/add"
-                label="Add Work"
+                href="/admin/projects/add"
+                label="Add Project"
                 variant="underline"
               />
             )}
           </div>
         </div>
 
-        {/* Category pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          <motion.button
-            onClick={() => setActiveCategory("all")}
-            whileTap={{ scale: 0.94 }}
-            className={`rounded-full px-5 py-2 text-xs border transition-all whitespace-nowrap font-sans ${
-              activeCategory === "all"
-                ? "bg-accent/20 text-accent border-accent/40 font-medium"
-                : "border-border/60 text-text2 hover:border-accent/40 hover:text-text"
-            }`}
-          >
-            All Categories
-          </motion.button>
-
-          {categories.map((cat) => (
-            <motion.button
-              key={cat._id || cat.slug}
-              onClick={() => setActiveCategory(cat.slug)}
-              whileTap={{ scale: 0.94 }}
-              className={`rounded-full px-5 py-2 text-xs border transition-all whitespace-nowrap font-sans capitalize ${
-                activeCategory.toLowerCase() === cat.slug.toLowerCase()
-                  ? "bg-accent/20 text-accent border-accent/40 font-medium"
-                  : "border-border/60 text-text2 hover:border-accent/40 hover:text-text"
-              }`}
-            >
-              {cat.label}
-            </motion.button>
-          ))}
-        </div>
+        {/* Category Filter Pills */}
+        <FilterPills
+          items={filterItems}
+          selectedId={activeCategory}
+          onSelect={(id) => setActiveCategory(id)}
+        />
       </div>
 
-      {/* Work grid */}
+      {/* Project grid */}
       <AnimatePresence mode="wait">
         {filteredWorks.length === 0 ? (
           <motion.div
@@ -112,7 +93,7 @@ export default function WorkBrowser({ works, categories }: WorkBrowserProps) {
             transition={{ duration: 0.3 }}
           >
             <EmptyState
-              badge="[ UPCOMING WORK ]"
+              badge="[ UPCOMING PROJECTS ]"
               title="Upcoming Projects"
               description="No projects match your current filter or search query. Upcoming builds and case studies coming soon!"
             />
@@ -137,7 +118,7 @@ export default function WorkBrowser({ works, categories }: WorkBrowserProps) {
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <WorkCard work={work} index={i} />
+                <ProjectCard work={work} index={i} />
               </motion.div>
             ))}
           </motion.div>

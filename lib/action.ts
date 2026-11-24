@@ -154,8 +154,13 @@ export async function getWorkById(id: string): Promise<Work | null> {
 }
 
 export async function getWorks(publishedOnly = false): Promise<Work[]> {
-  const works = await db.collection("works").find().toArray();
-  return JSON.parse(JSON.stringify(works)) as Work[];
+  try {
+    const works = await db.collection("works").find().toArray();
+    return JSON.parse(JSON.stringify(works)) as Work[];
+  } catch (err) {
+    console.error("[getWorks] failed:", err);
+    return [];
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -197,7 +202,7 @@ export async function addCategory(formData: FormData) {
   });
 
   revalidatePath("/admin");
-  revalidatePath("/work");
+  revalidatePath("/projects");
   revalidatePath("/blog");
 }
 
@@ -218,7 +223,7 @@ export async function updateCategory(id: string, formData: FormData) {
   );
 
   revalidatePath("/admin");
-  revalidatePath("/work");
+  revalidatePath("/projects");
   revalidatePath("/blog");
 }
 
@@ -229,7 +234,7 @@ export async function deleteCategory(id: string) {
   await db.collection("categories").deleteOne({ _id: new ObjectId(id) });
 
   revalidatePath("/admin");
-  revalidatePath("/work");
+  revalidatePath("/projects");
   revalidatePath("/blog");
 }
 
