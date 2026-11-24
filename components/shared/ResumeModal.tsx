@@ -5,15 +5,20 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { X, Download } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Button, type ButtonProps } from "@/components/ui/button";
 
 export default function ResumeButton({
   resumeUrl,
   className,
   label = "Résumé ↗",
+  buttonVariant,
+  buttonSize,
 }: {
   resumeUrl: string;
   className?: string;
   label?: string;
+  buttonVariant?: ButtonProps["variant"];
+  buttonSize?: ButtonProps["size"];
 }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -36,16 +41,28 @@ export default function ResumeButton({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className={
-          className ||
-          "px-6 py-3 rounded-full text-sm font-medium border border-border text-text hover:border-text transition-colors"
-        }
-      >
-        {label}
-      </button>
+      {buttonVariant ? (
+        <Button
+          type="button"
+          variant={buttonVariant}
+          size={buttonSize || "default"}
+          onClick={() => setOpen(true)}
+          className={className}
+        >
+          {label}
+        </Button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className={
+            className ||
+            "px-6 py-3 rounded-full text-sm font-medium border border-border text-text hover:border-text transition-colors"
+          }
+        >
+          {label}
+        </button>
+      )}
 
       {mounted &&
         createPortal(

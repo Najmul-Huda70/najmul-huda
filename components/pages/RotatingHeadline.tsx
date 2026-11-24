@@ -24,12 +24,12 @@ export default function RotatingHeadline() {
       if (displayedText.length < currentFullText.length) {
         timeout = setTimeout(() => {
           setDisplayedText(currentFullText.slice(0, displayedText.length + 1));
-        }, 40); // 40ms per letter typing speed
+        }, 30); // 40ms per letter typing speed
       } else {
         // Fully typed: wait for 5 seconds before starting next
         timeout = setTimeout(() => {
           setIsDeleting(true);
-        }, 5000);
+        }, 6000);
       }
     } else {
       // Quick erase phase
@@ -52,7 +52,7 @@ export default function RotatingHeadline() {
       className="w-full max-w-[500px] h-6 overflow-hidden mb-6 flex items-center justify-center"
       aria-live="polite"
     >
-      <p className="text-xs sm:text-[13px] font-mono text-muted tracking-tight select-text flex items-center truncate text-center">
+      <p className="text-sm sm:text-lg font-mono text-muted tracking-tight select-text flex items-center truncate text-center">
         <span className="text-text/90">
           {displayedText}
           <span className="inline-block w-[1.5px] h-3.5 bg-text ml-0.5 align-middle animate-pulse" />

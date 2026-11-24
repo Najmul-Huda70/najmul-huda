@@ -60,7 +60,7 @@ export default async function RootLayout({
             __html: `
               try {
                 const stored = localStorage.getItem('portfolio-theme');
-                const theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                const theme = stored || 'dark';
                 document.documentElement.setAttribute('data-theme', theme);
                 if (theme === 'dark') {
                   document.documentElement.classList.add('dark');

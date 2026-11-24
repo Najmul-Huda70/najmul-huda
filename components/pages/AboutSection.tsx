@@ -14,7 +14,7 @@ const SKILLS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20">
+    <section id="about" className="py-20 snap-start">
       <div className="grid grid-cols-1 md:grid-cols-[0.85fr_1.15fr] gap-14 items-center">
         {/* LEFT — Photo card */}
         <RevealOnScroll delay={0.1}>

@@ -30,13 +30,9 @@ export function ThemeProvider({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Reconcile with localStorage preference (cookie may lag behind)
+    // Default to dark unless explicitly saved as light by user
     const stored = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
-    const preferred =
-      stored ??
-      (window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark");
+    const preferred = stored || "dark";
     setTheme(preferred);
     setMounted(true);
   }, []);

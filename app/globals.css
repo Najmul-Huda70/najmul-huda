@@ -8,7 +8,8 @@
   --card: #fafafa;
   --border: #e5e5e5;
   --text: #000000;
-  --muted: #666666;
+  --muted: #555555;
+  --dot-color: rgba(0, 0, 0, 0.16);
   --btn-bg: #000000;
   --btn-text: #ffffff;
   --btn-hover: #262626;
@@ -16,8 +17,8 @@
   /* Theme tokens compatible with legacy & shadcn */
   --surface: #fafafa;
   --surface2: #f0f0f0;
-  --text2: #666666;
-  --text3: #999999;
+  --text2: #555555;
+  --text3: #888888;
   --accent: #000000;
   --accent-text: #ffffff;
   --primary: #000000;
@@ -31,6 +32,7 @@
   --border: #262626;
   --text: #ffffff;
   --muted: #a1a1a1;
+  --dot-color: rgba(255, 255, 255, 0.15);
   --btn-bg: #ffffff;
   --btn-text: #000000;
   --btn-hover: #e5e5e5;
@@ -48,6 +50,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 60px;
 }
 
 body {
@@ -55,15 +59,32 @@ body {
   color: var(--text);
 }
 
-/* Reveal-on-scroll utility */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* Tech Stack Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Dot Grid Background (Vercel/Linear style, center visible, edges radial fade) */
+.hero-dot-grid {
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 45%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 45%, #000 25%, transparent 80%);
 }
 
 ::selection {
