@@ -1,121 +1,94 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import RevealSection from "@/components/shared/RevealSection";
+import { SITE } from "@/lib/site-config";
+import { WatermarkHeading } from "@/components/ui/watermark-heading";
+import ResumeButton from "@/components/shared/ResumeModal";
+import ServiceCardsSection from "@/components/pages/ServiceCardsSection";
 
-const SERVICES = [
-  {
-    title: "MERN-Stack Web Apps",
-    description:
-      "End-to-end product builds on Next.js and TypeScript — from database schema to deployed UI. Authentication, dashboards, admin panels, and everything in between.",
-    tags: ["Next.js", "Node.js", "PostgreSQL / MongoDB"],
-  },
-  {
-    title: "API & Backend Systems",
-    description:
-      "REST and GraphQL APIs designed for clarity and scale. Clean data models, proper validation, and services that stay fast under real load.",
-    tags: ["REST", "GraphQL", "Prisma"],
-  },
-  {
-    title: "Performance Optimization",
-    description:
-      "Slow queries, bloated bundles, laggy renders — I profile first, then fix root causes, not symptoms. The same discipline that wins contests under a strict time limit.",
-    tags: ["Profiling", "Caching", "Algorithms"],
-  },
-  {
-    title: "UI Engineering",
-    description:
-      "Pixel-accurate implementation of designs with React and Tailwind — responsive by default, accessible by default, animated only where it earns its place.",
-    tags: ["React", "Tailwind CSS", "Accessibility"],
-  },
-];
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Full-Stack Web Development, Frontend & UI Engineering, and Backend, API & Core Web Vitals Optimization by Najmul Huda.",
+};
 
-const PROCESS = [
-  {
-    step: "01",
-    title: "Scope",
-    description:
-      "A short call to understand the problem, the users, and the constraints. I turn that into a clear spec before any code is written.",
-  },
-  {
-    step: "02",
-    title: "Build",
-    description:
-      "Iterative development in small, reviewable pieces. Regular check-ins so direction gets corrected early, not after launch.",
-  },
-  {
-    step: "03",
-    title: "Ship",
-    description:
-      "Tested, documented, and deployed. I stay available after launch for fixes and the first round of real-world feedback.",
-  },
-];
-
-export default function ServicesSection() {
+export default function ServicesPage() {
   return (
-    <RevealSection
-      id="services"
-      className="py-14 sm:py-20"
-    >
-      {/* Header */}
-      <div className="max-w-[640px] mb-14 sm:mb-20">
-        <div className="font-mono text-[10px] sm:text-[11px] tracking-[2px] text-accent uppercase mb-3">
-          [ SERVICES ]
-        </div>
-        <h2 className="font-serif italic text-[clamp(30px,5.5vw,50px)] leading-[1.15] mb-5 text-text">
-          Code that ships, and holds up after it does.
-        </h2>
-        <p className="text-text2 text-[15px] leading-[1.75]">
-          I take full-stack web projects from a rough idea to a production
-          system — building the parts that are visible and the parts that
-          aren&apos;t, with the same attention to both.
-        </p>
-      </div>
+    <div className="py-12 sm:py-16 md:py-20 space-y-16 sm:space-y-24">
+      {/* First Section: Why Hire Me? / Let's Work Together */}
+      <section aria-label="Services overview">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          {/* LEFT — Watermark heading */}
+          <div className="flex justify-center lg:justify-end">
+            <WatermarkHeading
+              watermark="SERVICES"
+              heading="Why Hire Me?"
+              as="h1"
+            />
+          </div>
 
-      {/* Services grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-16 sm:mb-24">
-        {SERVICES.map((service) => (
-          <div
-            key={service.title}
-            className="bg-surface border border-border rounded-xl p-6 sm:p-7 transition-all duration-250 hover:border-accent hover:-translate-y-1"
-          >
-            <h3 className="font-serif italic text-xl sm:text-[22px] text-text mb-3">
-              {service.title}
-            </h3>
-            <p className="text-text2 text-sm leading-[1.75] mb-5">
-              {service.description}
+          {/* RIGHT — Let's Work Together Card */}
+          <div className="rounded-2xl border border-brand/50 bg-card p-6 sm:p-8 text-center shadow-sm">
+            <h2 className="font-sans text-2xl sm:text-[26px] font-bold tracking-tight text-text mb-2.5">
+              Let&apos;s Work Together
+            </h2>
+            <p className="font-sans text-sm text-text2 leading-relaxed max-w-md mx-auto mb-6">
+              I&apos;m ready to bring your ideas to life with clean, efficient
+              code and modern design principles.
             </p>
-            <div className="flex gap-2 flex-wrap">
-              {service.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono text-[10px] tracking-wide uppercase px-2.5 py-1 rounded-full border border-border text-text3"
+
+            {/* 3 Mini Stat Cards */}
+            <div className="grid grid-cols-3 gap-3 mb-6">
+              {[
+                { value: "1+", label: "Years Experience" },
+                { value: "20+", label: "Projects" },
+                { value: "100%", label: "Satisfaction" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-border bg-bg px-2.5 py-3.5 text-center"
                 >
-                  {tag}
-                </span>
+                  <div className="font-sans font-bold text-lg sm:text-xl text-brand leading-tight">
+                    {stat.value}
+                  </div>
+                  <div className="font-sans text-[11px] sm:text-xs text-text2 mt-1 leading-snug">
+                    {stat.label}
+                  </div>
+                </div>
               ))}
             </div>
-          </div>
-        ))}
-      </div>
 
-      {/* Process — a real sequence, so numbering earns its place here */}
-      <div className="mb-16 sm:mb-24">
-        <div className="font-mono text-[10px] sm:text-[11px] tracking-[2px] text-accent uppercase mb-8 sm:mb-10">
-          [ HOW WE&apos;D WORK TOGETHER ]
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
-          {PROCESS.map((item) => (
-            <div key={item.step} className="border-t border-border pt-5">
-              <span className="font-mono text-xs text-text3">{item.step}</span>
-              <h3 className="font-serif italic text-xl text-text mt-2 mb-3">
-                {item.title}
-              </h3>
-              <p className="text-text2 text-sm leading-[1.75]">
-                {item.description}
-              </p>
+            {/* Stacked Action Buttons */}
+            <div className="flex flex-col gap-3">
+              <ResumeButton
+                resumeUrl={SITE.resumeUrl}
+                label="Download Resume"
+                className="w-full inline-flex items-center justify-center rounded-xl bg-brand-surface text-black font-sans font-medium px-6 py-3 text-sm hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-all"
+              />
+
+              <Link
+                href="/contact"
+                className="w-full inline-flex items-center justify-center rounded-xl border border-border bg-bg text-text font-sans font-medium px-6 py-3 text-sm hover:bg-surface hover:border-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-all"
+              >
+                Contact Now
+              </Link>
             </div>
-          ))}
+          </div>
         </div>
-      </div>
-    </RevealSection>
+      </section>
+
+      {/* 3-Card Services Grid with Details Modal */}
+      <section id="services-grid" className="scroll-mt-24">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-text2">
+            The Services
+          </span>
+          <span className="font-mono text-xs text-text3">
+            03 core disciplines. Production-ready delivery.
+          </span>
+        </div>
+
+        <ServiceCardsSection />
+      </section>
+    </div>
   );
 }

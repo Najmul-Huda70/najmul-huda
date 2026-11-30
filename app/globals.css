@@ -4,48 +4,52 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --bg: #ffffff;
-  --card: #fafafa;
-  --border: #e5e5e5;
-  --text: #000000;
+  --bg: #f6f7f8;
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --text: #111111;
   --muted: #555555;
-  --dot-color: rgba(0, 0, 0, 0.16);
-  --btn-bg: #000000;
+  --dot-color: rgba(0, 0, 0, 0.14);
+  --btn-bg: #111111;
   --btn-text: #ffffff;
   --btn-hover: #262626;
 
   /* Theme tokens compatible with legacy & shadcn */
-  --surface: #fafafa;
-  --surface2: #f0f0f0;
+  --surface: #ffffff;
+  --surface2: #ededf0;
   --text2: #555555;
   --text3: #888888;
   --accent: #000000;
   --accent-text: #ffffff;
   --primary: #000000;
   --primary-text: #ffffff;
+  --brand: 77 124 15;
+  --brand-surface: 184 242 57;
 }
 
 [data-theme="dark"],
 :root[data-theme="dark"] {
-  --bg: #000000;
-  --card: #0a0a0a;
-  --border: #262626;
-  --text: #ffffff;
-  --muted: #a1a1a1;
-  --dot-color: rgba(255, 255, 255, 0.15);
-  --btn-bg: #ffffff;
-  --btn-text: #000000;
-  --btn-hover: #e5e5e5;
+  --bg: #0c0d0e;
+  --card: #141518;
+  --border: #26282e;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --dot-color: rgba(255, 255, 255, 0.14);
+  --btn-bg: #f4f4f5;
+  --btn-text: #0c0d0e;
+  --btn-hover: #e4e4e7;
 
   /* Theme tokens compatible with legacy & shadcn */
-  --surface: #0a0a0a;
-  --surface2: #141414;
-  --text2: #a1a1a1;
-  --text3: #666666;
-  --accent: #ffffff;
-  --accent-text: #000000;
-  --primary: #ffffff;
-  --primary-text: #000000;
+  --surface: #141518;
+  --surface2: #1c1d21;
+  --text2: #a1a1aa;
+  --text3: #71717a;
+  --accent: #f4f4f5;
+  --accent-text: #0c0d0e;
+  --primary: #f4f4f5;
+  --primary-text: #0c0d0e;
+  --brand: 184 242 57;
+  --brand-surface: 184 242 57;
 }
 
 html {
@@ -57,6 +61,16 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
+}
+
+/* Smooth color fade only during theme toggle */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.35s ease, color 0.35s ease,
+    border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease !important;
+  transition-delay: 0s !important;
 }
 
 /* Tech Stack Marquee Animation */
@@ -92,15 +106,15 @@ body {
   color: var(--bg);
 }
 
-/* Scrollbar (thin & theme-matched) */
+/* Scrollbar (global thin & theme-matched) */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -111,7 +125,7 @@ body {
   transition: background 0.2s ease;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+  background: rgb(var(--brand));
 }
 
 /* ===== Markdown rendering for blog content ===== */

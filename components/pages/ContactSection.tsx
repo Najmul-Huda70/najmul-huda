@@ -44,7 +44,7 @@ export default function ContactSection() {
       <div className="inline-flex items-center gap-2 sm:gap-2.5 border border-border rounded-full px-4 sm:px-5.5 py-2 sm:py-2.5 font-mono text-[10px] sm:text-[11px] tracking-[1px] text-text mb-8 sm:mb-12 max-w-[92%] sm:max-w-none text-left sm:text-center bg-card">
         <span className="w-1.5 h-1.5 rounded-full bg-text shrink-0" />
         <span className="leading-snug">
-          AVAILABLE FOR INTERNSHIPS &amp; FREELANCE WORK
+          AVAILABLE FOR WORK
         </span>
       </div>
 

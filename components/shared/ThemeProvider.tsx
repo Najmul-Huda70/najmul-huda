@@ -50,8 +50,14 @@ export function ThemeProvider({
     document.cookie = `${STORAGE_KEY}=${theme}; path=/; max-age=31536000; SameSite=Lax`;
   }, [theme, mounted]);
 
-  const toggleTheme = () =>
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    root.classList.add("theme-transition");
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    window.setTimeout(() => {
+      root.classList.remove("theme-transition");
+    }, 380);
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

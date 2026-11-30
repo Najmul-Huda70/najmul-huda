@@ -58,6 +58,7 @@ function buildWorkFromForm(formData: FormData): Omit<Work, "_id"> {
     featured: formData.get("featured") === "on",
     image: images,
     githubUrl: (formData.get("githubUrl") as string)?.trim() || undefined,
+    liveUrl: (formData.get("liveUrl") as string)?.trim() || undefined,
   } as Omit<Work, "_id">;
 }
 

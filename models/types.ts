@@ -19,6 +19,7 @@ export interface Work {
   metricValue?: string;
   metricLabel?: string;
   githubUrl?: string;
+  liveUrl?: string;
   [key: string]: any;
 }
 

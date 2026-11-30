@@ -13,8 +13,8 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/resume", label: "Resume" },
   { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
   { href: "/services", label: "Services" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -48,13 +48,12 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <nav
-      className={`sticky top-0 z-[100] bg-bg transition-all duration-200 border-b ${
-        scrolled ? "border-border" : "border-transparent"
-      }`}
-    >
-      <div className="flex items-center justify-between gap-6 px-5 sm:px-[6%] py-3.5 max-w-[1180px] mx-auto">
-        <Link href="/" className="font-serif italic text-xl text-text hover:opacity-75 transition-opacity">
+    <nav className="relative z-[100] bg-bg">
+      <div className="flex items-center justify-between gap-6 px-5 sm:px-8 lg:px-10 py-4 max-w-[1180px] mx-auto">
+        <Link
+          href="/"
+          className="font-sans font-bold tracking-tight text-2xl text-brand hover:opacity-80 transition-opacity"
+        >
           {SITE.name.split(" ")[0]}.
         </Link>
 
@@ -81,42 +80,13 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-text"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-brand-surface"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
                 </Link>
               );
             })}
-          </div>
-
-          {/* Desktop social icons (clean icon only, no border) */}
-          <div className="hidden sm:flex items-center gap-4">
-            <Link
-              href={SITE.social.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="text-muted hover:text-text transition-colors"
-            >
-              <GithubIcon size={18} />
-            </Link>
-            <Link
-              href={SITE.social.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="text-muted hover:text-text transition-colors"
-            >
-              <LinkedinIcon size={18} />
-            </Link>
-            <Link
-              href={`mailto:${SITE.email}`}
-              aria-label="Email"
-              className="text-muted hover:text-text transition-colors"
-            >
-              <MailIcon size={18} />
-            </Link>
           </div>
 
           {/* Theme toggle */}
@@ -178,9 +148,10 @@ export default function Navbar() {
                   <Link
                     href="/"
                     onClick={() => setMenuOpen(false)}
-                    className="font-serif italic text-lg text-text"
+                    className="font-sans font-semibold tracking-tight text-lg text-text"
                   >
-                    {SITE.name.split(" ")[0]}.
+                    {SITE.name.split(" ")[0]}
+                    <span className="text-brand-surface">.</span>
                   </Link>
                   <button
                     onClick={() => setMenuOpen(false)}

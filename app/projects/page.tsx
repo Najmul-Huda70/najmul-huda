@@ -1,32 +1,51 @@
 import type { Metadata } from "next";
-import { getWorks, getCategories } from "@/lib/action";
-import ProjectBrowser from "@/components/pages/ProjectBrowser";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { getWorks } from "@/lib/action";
+import ProjectCard from "@/components/pages/ProjectCard";
+import { WatermarkHeading } from "@/components/ui/watermark-heading";
+import EmptyState from "@/components/shared/EmptyState";
 
 export const metadata: Metadata = {
-  title: "Projects — Case Studies",
+  title: "Projects",
   description:
-    "A growing archive of full-stack apps, tools, and things I've built. Browse by category or search.",
+    "A curated collection of full-stack web apps, tools, and problem-solving builds by Najmul Huda.",
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function ProjectsPage() {
-  const [works, categories] = await Promise.all([
-    getWorks(),
-    getCategories("work"),
-  ]);
-
+  const works = await getWorks();
   const sorted = [...works].sort((a, b) => (b.year || 0) - (a.year || 0));
 
   return (
-    <section className="py-16">
-      <SectionHeader
-        badge="[ CASE STUDIES ]"
-        title="All Projects."
-        subtitle="A growing archive of full-stack apps, tools, and things I've built while learning. Browse by category, or search."
-      />
-      <ProjectBrowser works={sorted} categories={categories} />
+    <section className="py-12 sm:py-16 md:py-20" aria-label="Projects">
+      {/* Watermark Header + Short Description */}
+      <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+        <div className="mb-4">
+          <WatermarkHeading
+            watermark="PROJECTS"
+            heading="All Projects"
+            as="h1"
+          />
+        </div>
+        <p className="font-sans text-text2 text-sm sm:text-base leading-relaxed">
+          A curated collection of full-stack web apps, tools, and
+          problem-solving builds crafted with clean code and modern UI.
+        </p>
+      </div>
+
+      {/* Projects Grid (No Search / Filter) */}
+      {sorted.length === 0 ? (
+        <EmptyState
+          title="No projects found"
+          description="Projects will appear here soon."
+        />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {sorted.map((work, i) => (
+            <ProjectCard key={work._id} work={work} index={i} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

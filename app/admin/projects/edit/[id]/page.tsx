@@ -236,6 +236,23 @@ export default async function EditWorkPage({ params }: EditWorkPageProps) {
           </p>
         </div>
 
+        {/* Live Demo URL */}
+        <div className="space-y-1.5">
+          <label className="block font-mono text-xs text-text2 uppercase tracking-wider">
+            Live Demo URL
+          </label>
+          <input
+            type="url"
+            name="liveUrl"
+            defaultValue={work.liveUrl || ""}
+            placeholder="https://your-project-demo.vercel.app"
+            className="w-full bg-surface2/40 border border-border/60 rounded-xl px-4 py-2.5 text-sm text-text placeholder:text-text3 focus:outline-none focus:border-accent font-mono text-xs"
+          />
+          <p className="text-[11px] text-text3">
+            Used for the &ldquo;Demo&rdquo; button on the Projects card.
+          </p>
+        </div>
+
         {/* Options */}
         <div className="flex items-center gap-6 pt-2 border-t border-border/40">
           <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-mono text-text2">

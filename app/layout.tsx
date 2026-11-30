@@ -5,7 +5,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "react-hot-toast";
 import "@/app/globals.css";
-import ContactSection from "@/components/pages/ContactSection";
 import { headers, cookies } from "next/headers";
 import "highlight.js/styles/github-dark.css";
 const serif = Newsreader({
@@ -90,9 +89,8 @@ export default async function RootLayout({
         />
         <ThemeProvider initialTheme={theme}>
           <Navbar />
-          <main className="w-full max-w-[1180px] mx-auto px-5 sm:px-[6%]">
+          <main className="w-full max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10">
             {children}
-            <ContactSection />
           </main>
           <Footer />
         </ThemeProvider>

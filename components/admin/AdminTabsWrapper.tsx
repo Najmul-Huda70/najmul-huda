@@ -175,14 +175,9 @@ export default function AdminTabsWrapper({
                           )}
                         </div>
                         <div className="min-w-0">
-                          <Link
-                            href={`/projects/${work._id}`}
-                            target="_blank"
-                            className="font-medium text-text hover:text-accent truncate text-sm sm:text-base block transition-colors"
-                            title="View live work page"
-                          >
+                          <span className="font-medium text-text truncate text-sm sm:text-base block">
                             {work.title}
-                          </Link>
+                          </span>
                           <p className="md:hidden text-[10px] text-text3 mt-0.5 font-mono capitalize">
                             {work.category} · {work.year}
                           </p>

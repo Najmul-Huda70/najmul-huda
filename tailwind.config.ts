@@ -26,6 +26,8 @@ const config: Config = {
         "accent-text": "var(--accent-text)",
         primary: "var(--primary)",
         "primary-text": "var(--primary-text)",
+        brand: "rgb(var(--brand) / <alpha-value>)",
+        "brand-surface": "rgb(var(--brand-surface) / <alpha-value>)",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "serif"],
