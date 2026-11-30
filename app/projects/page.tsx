@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getWorks } from "@/lib/action";
+import { PORTFOLIO_WORKS } from "@/lib/portfolio-data";
 import ProjectCard from "@/components/pages/ProjectCard";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
 import EmptyState from "@/components/shared/EmptyState";
@@ -10,11 +10,10 @@ export const metadata: Metadata = {
     "A curated collection of full-stack web apps, tools, and problem-solving builds by Najmul Huda.",
 };
 
-export const dynamic = "force-dynamic";
-
-export default async function ProjectsPage() {
-  const works = await getWorks();
-  const sorted = [...works].sort((a, b) => (b.year || 0) - (a.year || 0));
+export default function ProjectsPage() {
+  const sorted = [...PORTFOLIO_WORKS].sort(
+    (a, b) => (b.year || 0) - (a.year || 0)
+  );
 
   return (
     <section className="py-12 sm:py-16 md:py-20" aria-label="Projects">
@@ -33,7 +32,7 @@ export default async function ProjectsPage() {
         </p>
       </div>
 
-      {/* Projects Grid (No Search / Filter) */}
+      {/* Projects Grid */}
       {sorted.length === 0 ? (
         <EmptyState
           title="No projects found"

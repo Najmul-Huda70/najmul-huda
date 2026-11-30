@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/components/shared/ThemeProvider";
 import { SITE } from "@/lib/site-config";
-import { useSession } from "@/lib/auth-client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MailIcon, LinkedinIcon, GithubIcon } from "@/components/shared/SocialIcons";
@@ -21,15 +20,8 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { data: session } = useSession();
   const pathname = usePathname();
-  const user = session?.user;
-
-  const isAdmin = user && session;
-
-  const activeLinks = isAdmin
-    ? [...NAV_LINKS, { href: "/admin", label: "Admin" }]
-    : NAV_LINKS;
+  const activeLinks = NAV_LINKS;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);

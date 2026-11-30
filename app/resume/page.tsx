@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import {
-  getSkillItems,
-  getEducations,
-  getExperiences,
-  getCertificates,
-} from "@/lib/action";
+  PORTFOLIO_SKILLS,
+  PORTFOLIO_EDUCATIONS,
+  PORTFOLIO_EXPERIENCES,
+  PORTFOLIO_CERTIFICATES,
+} from "@/lib/portfolio-data";
 import ResumeTabs from "@/components/pages/ResumeTabs";
 
 export const metadata: Metadata = {
@@ -13,23 +13,14 @@ export const metadata: Metadata = {
     "Explore Najmul Huda's technical skills, education, experience, and certifications.",
 };
 
-export const dynamic = "force-dynamic";
-
-export default async function ResumePage() {
-  const [skills, educations, experiences, certificates] = await Promise.all([
-    getSkillItems(),
-    getEducations(),
-    getExperiences(),
-    getCertificates(),
-  ]);
-
+export default function ResumePage() {
   return (
     <section className="py-12 sm:py-16 md:py-20" aria-label="Resume">
       <ResumeTabs
-        skills={skills}
-        educations={educations}
-        experiences={experiences}
-        certificates={certificates}
+        skills={PORTFOLIO_SKILLS}
+        educations={PORTFOLIO_EDUCATIONS}
+        experiences={PORTFOLIO_EXPERIENCES}
+        certificates={PORTFOLIO_CERTIFICATES}
       />
     </section>
   );
