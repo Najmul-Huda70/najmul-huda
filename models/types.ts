@@ -1,5 +1,3 @@
-import type { ObjectId } from "mongodb";
-
 export type WorkCategory = string;
 
 export type WorkStatus = "live" | "progress" | "archived";
@@ -24,7 +22,7 @@ export interface Work {
 }
 
 export interface StatItem {
-  _id?: ObjectId;
+  _id?: string;
   key: string;
   label: string;
   value: string;
