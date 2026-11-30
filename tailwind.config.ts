@@ -47,11 +47,11 @@ const config: Config = {
         type: "type 1.4s steps(20) forwards",
         fadeUp: "fadeUp .7s ease forwards",
       },
+      screens: {
+        xxs: "360px",
+        xs: "400px",
+      },
     },
-  },
-  screens: {
-    xxs: "360px",
-    xs: "400px",
   },
   plugins: [],
 };

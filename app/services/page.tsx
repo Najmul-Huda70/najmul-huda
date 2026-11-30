@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site-config";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
 import ResumeButton from "@/components/shared/ResumeModal";
-import ServiceCardsSection from "@/components/pages/ServiceCardsSection";
+import ServiceCardsSection from "@/components/pages/services/ServiceCardsSection";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {

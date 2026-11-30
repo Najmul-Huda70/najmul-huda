@@ -24,7 +24,7 @@ export const PORTFOLIO_WORKS: Work[] = [
     "short_description": "Aura Canvas is a full-stack digital platform that connects art lovers, collectors, and buyers with talented artists. The platform allows users to browse, discover, and purchase original artworks, while artists can upload and manage their creations, and an admin oversees the entire system.",
     "featured": true,
     "image": [
-      "/image/Cozy 3D Art Marketplace Gallery.png"
+      "/images/projects/aura-canvas.png"
     ],
     "githubUrl": "https://github.com/Najmul-Huda70/aura-canvas-client/blob/main/README.md",
     "liveUrl": "https://aura-canvas-client.vercel.app"
@@ -45,7 +45,7 @@ export const PORTFOLIO_WORKS: Work[] = [
     "short_description": "MediQueue is a robust, full-stack web application engineered to bridge the gap between medical aspirants, students, and professional tutors. The platform simplifies online learning schedules, eliminates scheduling conflicts, and provides a structured interface for managing tutor profiles, dynamic bookings, and learning workflows.",
     "featured": true,
     "image": [
-      "/image/Neo-Futuristic Medical Learning Dashboard.png"
+      "/images/projects/mediqueue.png"
     ],
     "githubUrl": "https://github.com/Najmul-Huda70/MediQueue-client/blob/main/README.md",
     "liveUrl": "https://medi-client-najmul.vercel.app"
@@ -67,7 +67,7 @@ export const PORTFOLIO_WORKS: Work[] = [
     "short_description": "A production-ready full-stack TypeScript web application for the Computer Club, Department of CSE, Netrokona University.",
     "featured": true,
     "image": [
-      "/image/Neon University Coding Hub.png"
+      "/images/projects/neucc.png"
     ],
     "githubUrl": "https://github.com/Najmul-Huda70/neucc/blob/main/README.md",
     "liveUrl": "https://neucc.vercel.app/"
@@ -88,7 +88,7 @@ export const PORTFOLIO_WORKS: Work[] = [
     "short_description": "A modern, full-stack, automated mess management web application for bachelor occupants, students, and hostel boarders.",
     "featured": true,
     "image": [
-      "/image/Smart Hostel Management Dashboard.png"
+      "/images/projects/second-home.png"
     ],
     "githubUrl": "https://github.com/Najmul-Huda70/2nd-Home",
     "liveUrl": "https://2nd-home-2026.vercel.app/"
@@ -153,7 +153,7 @@ export const PORTFOLIO_EDUCATIONS: EducationItem[] = [
     "period": "2022 - running",
     "description": "",
     "grade": "",
-    "logo": "/image/netrokona-university.png",
+    "logo": "/images/education/netrokona-university.png",
     "order": 0
   },
   {
@@ -164,7 +164,7 @@ export const PORTFOLIO_EDUCATIONS: EducationItem[] = [
     "period": "2019 - 2020",
     "description": "",
     "grade": "",
-    "logo": "/image/royal-media-college.jpg",
+    "logo": "/images/education/royal-media-college.jpg",
     "order": 0
   }
 ] as EducationItem[];
@@ -177,8 +177,8 @@ export const PORTFOLIO_CERTIFICATES: CertificateItem[] = [
     "issueDate": "Aug 2026",
     "credentialUrl": "https://drive.google.com/file/d/16A1pg66IlPnvcxPCzt1BWhEgQkvXx-QE/view?usp=sharing",
     "credentialId": "",
-    "image": "/image/ph-batch-13.jpg",
-    "pdfUrl": "/image/Complete Web Development Course.pdf",
+    "image": "/images/certificates/ph-batch-13.jpg",
+    "pdfUrl": "/images/certificates/ph-web-dev.pdf",
     "description": "Full-stack web development training covering HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js, and MongoDB, with AI-powered development practices.",
     "order": 0
   },
@@ -188,7 +188,7 @@ export const PORTFOLIO_CERTIFICATES: CertificateItem[] = [
     "issuer": "ICPC",
     "issueDate": "Dec 2025",
     "credentialId": "E20K3SWR4FXW",
-    "pdfUrl": "/image/icpc-2025.jpg",
+    "pdfUrl": "/images/certificates/icpc-2025.jpg",
     "contestStats": {
       "team": "Team_Chronicle",
       "solved": "1 Problem",
@@ -202,7 +202,7 @@ export const PORTFOLIO_CERTIFICATES: CertificateItem[] = [
     "title": "CUET IUPC 2025",
     "issuer": "Chittagong University of Engineering & Technology",
     "issueDate": "Dec 2025",
-    "pdfUrl": "/image/Team_Chronicle_Najmul Huda.pdf",
+    "pdfUrl": "/images/certificates/cuet-iupc-2025.pdf",
     "contestStats": {
       "team": "Team_Chronicle",
       "solved": "3 Problems",
@@ -216,7 +216,7 @@ export const PORTFOLIO_CERTIFICATES: CertificateItem[] = [
     "title": "NSU IUPC - 2026",
     "issuer": "North South University",
     "issueDate": "Jun 2026",
-    "pdfUrl": "/image/Team Cronicle (Najmul Huda).png",
+    "pdfUrl": "/images/certificates/nsu-iupc-2026.png",
     "contestStats": {
       "team": "Team_Chronicle",
       "solved": "1 Problem",
@@ -230,7 +230,7 @@ export const PORTFOLIO_CERTIFICATES: CertificateItem[] = [
     "title": "IUT IUPC — 12th ICT Fest 2026",
     "issuer": "Islamic University of Technology (IUT)",
     "issueDate": "Jul 2026",
-    "pdfUrl": "/image/iut-iupc-2025.jpg",
+    "pdfUrl": "/images/certificates/iut-iupc-2026.jpg",
     "contestStats": {
       "team": "Team_Chronicle",
       "solved": "3 Problems",

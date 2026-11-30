@@ -5,8 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "react-hot-toast";
 import "@/app/globals.css";
-import { headers, cookies } from "next/headers";
-import "highlight.js/styles/github-dark.css";
+import { cookies } from "next/headers";
 const serif = Newsreader({
   subsets: ["latin"],
   style: ["italic"],

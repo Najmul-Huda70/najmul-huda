@@ -54,7 +54,7 @@ const SERVICE_CARDS: ServiceCardEntry[] = [
       "Vercel & Render",
     ],
     icon: LayoutGrid,
-    image: "/image/Neon Isometric Cloud Network Architecture.png",
+    image: "/images/services/fullstack.png",
   },
   {
     id: "frontend",
@@ -88,7 +88,7 @@ const SERVICE_CARDS: ServiceCardEntry[] = [
       "Zustand",
     ],
     icon: Monitor,
-    image: "/image/Futuristic Neon Lime UI Dashboard.png",
+    image: "/images/services/frontend.png",
   },
   {
     id: "backend-perf",
@@ -123,7 +123,7 @@ const SERVICE_CARDS: ServiceCardEntry[] = [
       "C / C++",
     ],
     icon: Server,
-    image: "/image/Neon Green Server Performance Network.png",
+    image: "/images/services/backend-perf.png",
   },
 ];
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Zap } from "lucide-react";
 import { PORTFOLIO_WORKS } from "@/lib/portfolio-data";
-import ProjectCard from "@/components/pages/ProjectCard";
+import ProjectCard from "@/components/pages/projects/ProjectCard";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
 import EmptyState from "@/components/shared/EmptyState";
 

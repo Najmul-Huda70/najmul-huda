@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SITE } from "@/lib/site-config";
-import ResumeButton from "../shared/ResumeModal";
-import StatCounter from "../shared/StatCounter";
+import ResumeButton from "@/components/shared/ResumeModal";
+import StatCounter from "@/components/shared/StatCounter";
 import FastSectionSnap from "./FastSectionSnap";
 import HeroRoleTypewriter from "./HeroRoleTypewriter";
 import {
@@ -144,7 +144,7 @@ export default function Hero() {
                 {/* Portrait Area */}
                 <div className="relative w-full aspect-[4/4.3] bg-surface2 overflow-hidden">
                   <Image
-                    src="/image/najmul2.png"
+                    src="/images/profile/najmul.png"
                     alt={`Portrait of ${SITE.name}`}
                     fill
                     priority

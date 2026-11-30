@@ -6,9 +6,9 @@ import type {
   EducationItem,
   CertificateItem,
 } from "@/models/types";
-import SkillsSection from "@/components/pages/SkillsSection";
-import EducationSection from "@/components/pages/EducationSection";
-import CertificatesSection from "@/components/pages/CertificatesSection";
+import SkillsSection from "@/components/pages/resume/SkillsSection";
+import EducationSection from "@/components/pages/resume/EducationSection";
+import CertificatesSection from "@/components/pages/resume/CertificatesSection";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
 import { Button } from "@/components/ui/button";
 

@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site-config";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
 import { FacebookIcon, LinkedinIcon } from "@/components/shared/SocialIcons";
-import DirectContactCards from "@/components/pages/DirectContactCards";
+import DirectContactCards from "@/components/pages/contact/DirectContactCards";
 import ResumeButton from "@/components/shared/ResumeModal";
 import { Button } from "@/components/ui/button";
 

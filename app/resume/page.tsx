@@ -4,7 +4,7 @@ import {
   PORTFOLIO_EDUCATIONS,
   PORTFOLIO_CERTIFICATES,
 } from "@/lib/portfolio-data";
-import ResumeTabs from "@/components/pages/ResumeTabs";
+import ResumeTabs from "@/components/pages/resume/ResumeTabs";
 
 export const metadata: Metadata = {
   title: "Resume",
