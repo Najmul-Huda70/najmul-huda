@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import type { Work, WorkStatus } from "@/models/types";
 import { GithubIcon } from "@/components/shared/SocialIcons";
+import { Button } from "@/components/ui/button";
 
 const STATUS_LABEL: Record<WorkStatus, string> = {
   live: "Live",
@@ -15,6 +16,7 @@ const STATUS_LABEL: Record<WorkStatus, string> = {
 
 export default function ProjectCard({
   work,
+  index = 0,
 }: {
   work: Work;
   index?: number;
@@ -45,7 +47,7 @@ export default function ProjectCard({
             src={work.image[0]}
             alt={work.title}
             fill
-            unoptimized
+            priority={index === 0}
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             onError={() => setImgError(true)}
@@ -89,19 +91,21 @@ export default function ProjectCard({
         {/* Bottom 2-Button Row: Code & Demo */}
         <div className="mt-auto pt-2 grid grid-cols-2 gap-3">
           {work.githubUrl ? (
-            <Link
-              href={work.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 dark:bg-surface2 text-white border border-border font-sans text-xs sm:text-sm font-medium py-2.5 px-4 hover:bg-neutral-800 dark:hover:border-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-colors"
-            >
-              <GithubIcon size={15} />
-              <span>Code</span>
-            </Link>
+            <Button asChild variant="dark" className="w-full">
+              <Link
+                href={work.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View source code for ${work.title}`}
+              >
+                <GithubIcon size={15} />
+                <span>Code</span>
+              </Link>
+            </Button>
           ) : (
             <span
               aria-disabled="true"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-surface2 text-text3 border border-border font-sans text-xs sm:text-sm font-medium py-2.5 px-4 opacity-60 cursor-not-allowed"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-surface2 text-text3 border border-border font-sans text-xs sm:text-sm font-medium py-2.5 px-4 opacity-60 cursor-not-allowed"
             >
               <GithubIcon size={15} />
               <span>Private</span>
@@ -109,19 +113,21 @@ export default function ProjectCard({
           )}
 
           {demoHref ? (
-            <Link
-              href={demoHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-surface text-black font-sans text-xs sm:text-sm font-medium py-2.5 px-4 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-all"
-            >
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Demo</span>
-            </Link>
+            <Button asChild variant="brand" className="w-full">
+              <Link
+                href={demoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View live demo for ${work.title}`}
+              >
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Demo</span>
+              </Link>
+            </Button>
           ) : (
             <span
               aria-disabled="true"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-surface2 text-text3 border border-border font-sans text-xs sm:text-sm font-medium py-2.5 px-4 opacity-60 cursor-not-allowed"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-surface2 text-text3 border border-border font-sans text-xs sm:text-sm font-medium py-2.5 px-4 opacity-60 cursor-not-allowed"
             >
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Demo</span>

@@ -101,6 +101,7 @@ export interface EducationItem {
   period: string;
   description?: string;
   grade?: string;
+  logo?: string;
   order?: number;
 }
 
@@ -114,17 +115,6 @@ export interface SkillItem {
   order?: number;
 }
 
-export interface ExperienceItem {
-  _id?: string;
-  role: string;
-  company: string;
-  location?: string;
-  period: string;
-  description: string;
-  techStack?: string[];
-  order?: number;
-}
-
 export interface CertificateItem {
   _id?: string;
   title: string;
@@ -133,6 +123,12 @@ export interface CertificateItem {
   credentialUrl?: string;
   credentialId?: string;
   image?: string;
+  pdfUrl?: string;
+  contestStats?: {
+    team: string;
+    solved: string;
+    rank: string;
+  };
   description?: string;
   order?: number;
 }

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowUpRight, Check, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export interface ServiceDetailData {
   id: string;
@@ -142,21 +143,15 @@ export default function ServiceDetailModal({
           </span>
 
           <div className="flex items-center gap-2.5 ml-auto">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-border bg-bg text-text2 font-sans text-xs sm:text-sm font-medium hover:text-text hover:border-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-colors"
-            >
+            <Button type="button" variant="outline" size="sm" onClick={onClose}>
               Close
-            </button>
-            <Link
-              href="/contact"
-              onClick={onClose}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-surface text-black font-sans text-xs sm:text-sm font-medium hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-all"
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            </Button>
+            <Button asChild variant="brand" size="sm">
+              <Link href="/contact" onClick={onClose}>
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

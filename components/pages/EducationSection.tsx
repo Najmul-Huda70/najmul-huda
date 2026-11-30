@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import Image from "next/image";
 import type { EducationItem } from "@/models/types";
 import EmptyState from "@/components/shared/EmptyState";
-import { GraduationCap, Award } from "lucide-react";
+import { Award, GraduationCap } from "lucide-react";
 
 export default function EducationSection({ items }: { items: EducationItem[] }) {
   if (!items || items.length === 0) {
@@ -17,48 +17,87 @@ export default function EducationSection({ items }: { items: EducationItem[] }) 
   }
 
   return (
-    <div className="py-6 max-w-4xl mx-auto">
-      <div className="relative pl-6 md:pl-8 border-l border-border/40 space-y-10">
-        {items.map((item, index) => (
-          <div key={item._id || index} className="relative group">
-            {/* Timeline node marker */}
-            <div className="absolute -left-[31px] md:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-surface border-2 border-accent flex items-center justify-center group-hover:scale-125 transition-transform duration-300 shadow-[0_0_10px_rgb(var(--accent)/0.3)]">
-              <div className="w-1.5 h-1.5 rounded-full bg-accent" />
-            </div>
+    <div className="py-2 max-w-4xl mx-auto space-y-4">
+      {items.map((item, index) => {
+        const isCurrent =
+          item.period.toLowerCase().includes("running") ||
+          item.period.toLowerCase().includes("present");
 
-            {/* Content box */}
-            <div className="bg-surface/30 border border-border/60 rounded-xl p-6 hover:border-accent/40 transition-colors backdrop-blur-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="font-mono text-xs tracking-wider text-accent px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
+        return (
+          <article
+            key={item._id || index}
+            className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm hover:border-brand/40 transition-colors"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              {/* Left: Logo + Degree + Institution */}
+              <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl border border-border bg-white p-1.5 shadow-sm flex items-center justify-center shrink-0">
+                  {item.logo ? (
+                    <Image
+                      src={item.logo}
+                      alt={item.institution}
+                      width={52}
+                      height={52}
+                      className="w-full h-full object-contain rounded-lg"
+                    />
+                  ) : (
+                    <GraduationCap
+                      className="w-6 h-6 text-black"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="font-sans text-base sm:text-lg font-bold tracking-tight text-text leading-snug">
+                    {item.degree}
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-text2 mt-1">
+                    {item.institution}
+                    {item.fieldOfStudy ? ` · ${item.fieldOfStudy}` : ""}
+                  </p>
+                </div>
+              </div>
+
+              {/* Right: Status Pill + Period + Grade */}
+              <div className="flex sm:flex-col sm:items-end justify-between items-center gap-2 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-border">
+                <span
+                  className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium px-2.5 py-1 rounded-md border ${
+                    isCurrent
+                      ? "bg-brand-surface/20 border-brand/35 text-brand"
+                      : "bg-surface2 border-border text-text2"
+                  }`}
+                >
+                  {isCurrent && (
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-brand-surface animate-pulse"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{isCurrent ? "Pursuing" : "Completed"}</span>
+                </span>
+
+                <span className="font-mono text-xs text-text3">
                   {item.period}
                 </span>
 
                 {item.grade && (
-                  <span className="flex items-center gap-1 font-mono text-xs text-text3">
-                    <Award size={14} className="text-accent" />
-                    Grade: {item.grade}
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-brand">
+                    <Award className="w-3 h-3" aria-hidden="true" />
+                    <span>{item.grade}</span>
                   </span>
                 )}
               </div>
-
-              <h3 className="font-serif italic text-2xl text-text mb-1 flex items-center gap-2">
-                <GraduationCap size={22} className="text-accent shrink-0" />
-                {item.degree}
-              </h3>
-
-              <div className="font-mono text-xs text-text3 mb-3 uppercase tracking-wider">
-                {item.institution} {item.fieldOfStudy ? `• ${item.fieldOfStudy}` : ""}
-              </div>
-
-              {item.description && (
-                <p className="text-text2 text-sm leading-relaxed font-sans">
-                  {item.description}
-                </p>
-              )}
             </div>
-          </div>
-        ))}
-      </div>
+
+            {item.description && (
+              <p className="mt-4 pt-4 border-t border-border font-sans text-xs sm:text-sm text-text2 leading-relaxed">
+                {item.description}
+              </p>
+            )}
+          </article>
+        );
+      })}
     </div>
   );
 }

@@ -4,36 +4,32 @@ import { useState } from "react";
 import type {
   SkillItem,
   EducationItem,
-  ExperienceItem,
   CertificateItem,
 } from "@/models/types";
 import SkillsSection from "@/components/pages/SkillsSection";
 import EducationSection from "@/components/pages/EducationSection";
-import ExperienceSection from "@/components/pages/ExperienceSection";
 import CertificatesSection from "@/components/pages/CertificatesSection";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
+import { Button } from "@/components/ui/button";
 
 interface ResumeTabsProps {
   skills: SkillItem[];
   educations: EducationItem[];
-  experiences: ExperienceItem[];
   certificates: CertificateItem[];
 }
 
-type TabType = "all" | "education" | "skills" | "experience" | "certificate";
+type TabType = "all" | "education" | "skills" | "certificate";
 
 const TABS: { id: TabType; label: string }[] = [
   { id: "all", label: "All" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
   { id: "certificate", label: "Certificates" },
 ];
 
 export default function ResumeTabs({
   skills,
   educations,
-  experiences,
   certificates,
 }: ResumeTabsProps) {
   const [activeTab, setActiveTab] = useState<TabType>("all");
@@ -43,9 +39,6 @@ export default function ResumeTabs({
     activeTab === "education";
   const showSkills =
     (activeTab === "all" && skills.length > 0) || activeTab === "skills";
-  const showExperience =
-    (activeTab === "all" && experiences.length > 0) ||
-    activeTab === "experience";
   const showCertificates =
     (activeTab === "all" && certificates.length > 0) ||
     activeTab === "certificate";
@@ -62,20 +55,19 @@ export default function ResumeTabs({
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
-              <button
+              <Button
                 key={tab.id}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                variant={isActive ? "brand" : "outline"}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all duration-200 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
-                  isActive
-                    ? "bg-brand-surface text-black border-brand-surface font-semibold shadow-sm"
-                    : "bg-card text-text border-brand/45 hover:bg-surface hover:border-brand"
-                }`}
+                className={
+                  isActive ? "font-semibold" : "border-brand/45 text-text"
+                }
               >
                 {tab.label}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -101,20 +93,11 @@ export default function ResumeTabs({
           </div>
         )}
 
-        {showExperience && (
-          <div className="space-y-8">
-            <div className="flex justify-center">
-              <WatermarkHeading watermark="EXPERIENCE" heading="Experience" />
-            </div>
-            <ExperienceSection items={experiences} />
-          </div>
-        )}
-
         {showCertificates && (
           <div className="space-y-8">
             <div className="flex justify-center">
               <WatermarkHeading
-                watermark="CERTIFICATES"
+                watermark="ACHIEVEMENTS"
                 heading="Certificates"
               />
             </div>

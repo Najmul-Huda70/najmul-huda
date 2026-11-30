@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Zap } from "lucide-react";
 import { PORTFOLIO_WORKS } from "@/lib/portfolio-data";
 import ProjectCard from "@/components/pages/ProjectCard";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
@@ -39,11 +40,21 @@ export default function ProjectsPage() {
           description="Projects will appear here soon."
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {sorted.map((work, i) => (
-            <ProjectCard key={work._id} work={work} index={i} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {sorted.map((work, i) => (
+              <ProjectCard key={work._id} work={work} index={i} />
+            ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-brand/30 bg-card px-5 py-2.5 shadow-sm">
+              <Zap className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
+              <span className="font-sans text-xs sm:text-sm font-medium text-text2">
+                More projects coming soon...
+              </span>
+            </div>
+          </div>
+        </>
       )}
     </section>
   );

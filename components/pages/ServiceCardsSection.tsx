@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { ServiceDetailData } from "./ServiceDetailModal";
+import { Button } from "@/components/ui/button";
 
 const ServiceDetailModal = dynamic(() => import("./ServiceDetailModal"), {
   ssr: false,
@@ -130,10 +131,12 @@ function CardVisualBanner({
   image,
   title,
   icon: Icon,
+  priority = false,
 }: {
   image: string;
   title: string;
   icon: LucideIcon;
+  priority?: boolean;
 }) {
   return (
     <div className="relative h-44 sm:h-48 w-full bg-surface2 border-b border-border overflow-hidden">
@@ -141,6 +144,7 @@ function CardVisualBanner({
         src={image}
         alt={title}
         fill
+        priority={priority}
         sizes="(max-width: 768px) 100vw, 380px"
         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />
@@ -160,7 +164,7 @@ export default function ServiceCardsSection() {
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {SERVICE_CARDS.map((card) => (
+        {SERVICE_CARDS.map((card, index) => (
           <article
             key={card.id}
             className="group flex flex-col justify-between rounded-2xl border border-brand/45 bg-card overflow-hidden hover:-translate-y-1 hover:border-brand hover:shadow-lg transition-all duration-300"
@@ -170,6 +174,7 @@ export default function ServiceCardsSection() {
                 image={card.image}
                 title={card.title}
                 icon={card.icon}
+                priority={index === 0}
               />
 
               <div className="p-5 sm:p-6">
@@ -203,14 +208,16 @@ export default function ServiceCardsSection() {
             </div>
 
             <div className="px-5 sm:px-6 pb-5 sm:pb-6">
-              <button
+              <Button
                 type="button"
+                variant="brand"
                 onClick={() => setSelectedService(card)}
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-surface text-black font-sans font-medium text-sm py-2.5 px-4 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-all"
+                aria-label={`Learn more about ${card.title}`}
+                className="w-full"
               >
                 <span>Learn more</span>
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
           </article>
         ))}

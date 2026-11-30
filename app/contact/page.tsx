@@ -6,6 +6,7 @@ import { WatermarkHeading } from "@/components/ui/watermark-heading";
 import { FacebookIcon, LinkedinIcon } from "@/components/shared/SocialIcons";
 import DirectContactCards from "@/components/pages/DirectContactCards";
 import ResumeButton from "@/components/shared/ResumeModal";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -130,17 +131,16 @@ export default function ContactPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Link
-              href={`mailto:${SITE.email}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-black text-white px-5 py-3 text-sm font-medium hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-colors"
-            >
-              <span>Email Me</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            <Button asChild variant="dark" size="lg">
+              <Link href={`mailto:${SITE.email}`}>
+                <span>Email Me</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </Button>
             <ResumeButton
               resumeUrl={SITE.resumeUrl}
               label="Download Resume"
-              className="inline-flex items-center justify-center rounded-xl border border-black/25 bg-black/5 text-black px-5 py-3 text-sm font-medium hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-colors"
+              className="inline-flex items-center justify-center rounded-lg border border-black/25 bg-black/5 text-black px-6 py-3 text-sm font-medium hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-colors"
             />
           </div>
         </div>
