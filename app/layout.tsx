@@ -51,7 +51,13 @@ export default async function RootLayout({
   const theme = (cookieStore.get("portfolio-theme")?.value as "dark" | "light") || "dark";
 
   return (
-    <html lang="en" data-theme={theme} className={theme} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme={theme}
+      data-scroll-behavior="smooth"
+      className={theme}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
