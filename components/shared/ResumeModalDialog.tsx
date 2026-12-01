@@ -80,15 +80,13 @@ export default function ResumeModalDialog({
               </div>
             </div>
 
-            {/* PDF Viewer (A4 width, global thin vertical scrollbar) */}
-            <div className="flex-1 bg-surface2 p-2 sm:p-2.5 overflow-y-auto">
-              <div className="w-full h-[1125px] rounded-xl overflow-hidden border border-border bg-white">
-                <iframe
-                  src={`${resumeUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-                  title="Najmul Huda Resume"
-                  className="w-full h-full border-0"
-                />
-              </div>
+            {/* PDF Viewer (Full modal width & height, sharp square edges) */}
+            <div className="flex-1 bg-white overflow-hidden">
+              <iframe
+                src={`${resumeUrl}#toolbar=0&navpanes=0&view=FitH`}
+                title="Najmul Huda Resume"
+                className="w-full h-full border-0 block rounded-none"
+              />
             </div>
 
             {/* Status Bar Footer */}
