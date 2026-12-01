@@ -52,7 +52,7 @@ export default function ResumeModalDialog({
                   <span className="w-2.5 h-2.5 rounded-full bg-brand-surface" />
                 </div>
                 <span className="font-mono text-xs text-text font-medium truncate">
-                  resume.pdf
+                  Full Stack Developer - Najmul Huda.pdf
                 </span>
                 <span className="hidden xs:inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-brand/30 bg-brand-surface/15 text-brand">
                   PDF
@@ -62,7 +62,7 @@ export default function ResumeModalDialog({
               <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={resumeUrl}
-                  download="Najmul_Huda_Resume.pdf"
+                  download="Full Stack Developer - Najmul Huda.pdf"
                   className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-brand-surface text-black font-sans text-xs font-medium hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-all"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
