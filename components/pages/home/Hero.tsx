@@ -194,7 +194,7 @@ export default function Hero() {
               <p className="font-sans text-text2 text-sm sm:text-base leading-[1.8] mb-5 max-w-2xl">
                 Hi, I&apos;m{" "}
                 <span className="font-semibold text-text">Najmul Huda</span> — a
-                Computer Science student from National University with a deep
+                Computer Science student from Netrokona University, Bangladesh with a deep
                 interest in{" "}
                 <span className="font-semibold text-brand">
                   software development and problem-solving
