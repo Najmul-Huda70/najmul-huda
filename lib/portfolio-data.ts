@@ -161,7 +161,7 @@ export const PORTFOLIO_EDUCATIONS: EducationItem[] = [
     "degree": "Higher School Certificate (HSC)",
     "institution": "Royal Media College, Mymensingh",
     "fieldOfStudy": "Science",
-    "period": "2019 - 2020",
+    "period": "2019 - 2021",
     "description": "",
     "grade": "",
     "logo": "/images/education/royal-media-college.jpg",
