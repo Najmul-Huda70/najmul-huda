@@ -150,7 +150,7 @@ export const PORTFOLIO_EDUCATIONS: EducationItem[] = [
     "degree": "B.Sc in Computer Science & Engineering",
     "institution": "Netrokona University, Netrokona",
     "fieldOfStudy": "",
-    "period": "2022 - running",
+    "period": "2023 - Present",
     "description": "",
     "grade": "",
     "logo": "/images/education/netrokona-university.png",
