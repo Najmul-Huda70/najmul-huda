@@ -105,7 +105,6 @@ export const PORTFOLIO_SKILLS: SkillItem[] = [
   // Frontend & State
   { _id: "fe-react", name: "React.js", category: "Frontend & State", percentage: 90, icon: "code", subtitle: "", order: 0 },
   { _id: "fe-next", name: "Next.js (App Router)", category: "Frontend & State", percentage: 86, icon: "code", subtitle: "", order: 1 },
-  { _id: "fe-rsc", name: "React Server & Client Components", category: "Frontend & State", percentage: 84, icon: "code", subtitle: "", order: 2 },
   { _id: "fe-html", name: "HTML5", category: "Frontend & State", percentage: 95, icon: "code", subtitle: "", order: 3 },
   { _id: "fe-css", name: "CSS3", category: "Frontend & State", percentage: 90, icon: "code", subtitle: "", order: 4 },
   { _id: "fe-tw", name: "Tailwind CSS", category: "Frontend & State", percentage: 92, icon: "code", subtitle: "", order: 5 },
@@ -114,7 +113,6 @@ export const PORTFOLIO_SKILLS: SkillItem[] = [
   { _id: "fe-radix", name: "Radix UI", category: "Frontend & State", percentage: 80, icon: "code", subtitle: "", order: 8 },
   { _id: "fe-rhf", name: "React Hook Form", category: "Frontend & State", percentage: 85, icon: "code", subtitle: "", order: 9 },
   { _id: "fe-zod", name: "Zod", category: "Frontend & State", percentage: 82, icon: "code", subtitle: "", order: 10 },
-  { _id: "fe-tanstack-table", name: "TanStack Table", category: "Frontend & State", percentage: 78, icon: "code", subtitle: "", order: 11 },
   { _id: "fe-tanstack-virtual", name: "TanStack Virtual", category: "Frontend & State", percentage: 76, icon: "code", subtitle: "", order: 12 },
   { _id: "state-zustand", name: "Zustand", category: "Frontend & State", percentage: 84, icon: "code", subtitle: "", order: 13 },
   { _id: "state-hooks", name: "React Hooks", category: "Frontend & State", percentage: 90, icon: "code", subtitle: "", order: 14 },
@@ -131,10 +129,6 @@ export const PORTFOLIO_SKILLS: SkillItem[] = [
 
   // Performance & Tools
   { _id: "perf-cwv", name: "Core Web Vitals (INP, CLS, LCP)", category: "Performance & Tools", percentage: 82, icon: "code", subtitle: "", order: 0 },
-  { _id: "perf-split", name: "Code Splitting", category: "Performance & Tools", percentage: 84, icon: "code", subtitle: "", order: 1 },
-  { _id: "perf-lazy", name: "Lazy Loading", category: "Performance & Tools", percentage: 86, icon: "code", subtitle: "", order: 2 },
-  { _id: "perf-react", name: "React Performance Optimization", category: "Performance & Tools", percentage: 80, icon: "code", subtitle: "", order: 3 },
-  { _id: "perf-image", name: "Image Optimization", category: "Performance & Tools", percentage: 88, icon: "code", subtitle: "", order: 4 },
   { _id: "perf-a11y", name: "Web Accessibility", category: "Performance & Tools", percentage: 82, icon: "code", subtitle: "", order: 5 },
   { _id: "tools-git", name: "Git", category: "Performance & Tools", percentage: 88, icon: "code", subtitle: "", order: 6 },
   { _id: "tools-github", name: "GitHub (PR Workflows & Code Review)", category: "Performance & Tools", percentage: 86, icon: "code", subtitle: "", order: 7 },

@@ -93,7 +93,7 @@ export default async function RootLayout({
         />
         <ThemeProvider initialTheme={theme}>
           <Navbar />
-          <main className="w-full max-w-[1240px] mx-auto px-4 sm:px-5 lg:px-6 overflow-x-hidden">
+          <main className="w-full max-w-[1240px] mx-auto px-4 sm:px-5 lg:px-6 overflow-x-clip">
             {children}
           </main>
           <Footer />
