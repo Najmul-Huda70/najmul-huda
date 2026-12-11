@@ -7,7 +7,7 @@ import type {
   CertificateItem,
 } from "@/models/types";
 import SkillsSection from "@/components/pages/resume/SkillsSection";
-import EducationSection from "@/components/pages/resume/EducationSection";
+import ScrollTimeline from "@/components/pages/resume/EducationSection";
 import CertificatesSection from "@/components/pages/resume/CertificatesSection";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
 import { Button } from "@/components/ui/button";
@@ -80,7 +80,7 @@ export default function ResumeTabs({
             <div className="flex justify-center">
               <WatermarkHeading watermark="EDUCATION" heading="Education" />
             </div>
-            <EducationSection items={educations} />
+           <ScrollTimeline />
           </div>
         )}
 
