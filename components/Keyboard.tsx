@@ -21,6 +21,8 @@ type KeyboardProps = {
   animateEntrance?: boolean;
   isDismissed?: boolean;
   keyCategoryOrder?: Record<string, number>;
+  desktopScale?: number;
+  mobileScale?: number;
 };
 
 export default function Keyboard({
@@ -32,15 +34,38 @@ export default function Keyboard({
   animateEntrance = false,
   isDismissed = false,
   keyCategoryOrder,
+  desktopScale = 0.85,
+  mobileScale = 1,
 }: KeyboardProps) {
   const [pressedKeys, setPressedKeys] = useState<Set<string>>(new Set());
+  const [isMobile, setIsMobile] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const boardRef = useRef<HTMLDivElement | null>(null);
   const isBoardInView = useInView(boardRef, { once: false, amount: 0.1 });
   const prefersReducedMotion = useReducedMotion();
-  const shouldAnimateEntrance = animateEntrance && !prefersReducedMotion;
-  const shouldShowKeys = isBoardInView && !isDismissed;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const syncViewport = () => setIsMobile(mediaQuery.matches);
+
+    syncViewport();
+    mediaQuery.addEventListener("change", syncViewport);
+    return () => mediaQuery.removeEventListener("change", syncViewport);
+  }, []);
+
+  const shouldAnimateEntrance =
+    !isMobile && animateEntrance && !prefersReducedMotion;
+  const effectiveIsDismissed = isMobile ? false : isDismissed;
+  const shouldShowKeys = isMobile ? true : isBoardInView && !effectiveIsDismissed;
   const highlightedSet = new Set(highlightedKeys ?? []);
+  const activeScale = isMobile ? mobileScale : desktopScale;
+  const stageStyle: CSSProperties | undefined =
+    activeScale !== 1
+      ? {
+          transform: `scale(${activeScale})`,
+          transformOrigin: "top center",
+        }
+      : undefined;
 
   const playKeySound = useCallback(() => {
     try {
@@ -140,12 +165,12 @@ export default function Keyboard({
 
   return (
     <div
-      className="keyboard-scene"
+      className={`keyboard-scene${isMobile ? " keyboard-scene--mobile-static" : ""}`}
       role="group"
       aria-label={ariaLabel}
     >
       <div className="keyboard-viewport">
-        <div className="keyboard-stage">
+        <div className="keyboard-stage" style={stageStyle}>
           <div ref={boardRef} className="keyboard-board">
             {rows.map((row, rowIndex) => (
               <div
@@ -265,7 +290,7 @@ export default function Keyboard({
                                   rotate: 0,
                                   scale: 1,
                                 }
-                              : isDismissed
+                              : effectiveIsDismissed
                                 ? {
                                     opacity: 0,
                                     x: Math.round(initialX * 1.15),
@@ -282,7 +307,7 @@ export default function Keyboard({
                                   }
                           }
                           transition={
-                            isDismissed
+                            effectiveIsDismissed
                               ? {
                                   duration: 1.6,
                                   ease: [0.22, 1, 0.36, 1],

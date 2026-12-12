@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Keyboard, { type KeyItem } from "@/components/Keyboard";
 import {
   SiC,
@@ -78,6 +78,7 @@ export const TECH_STACK_KEYS: KeyItem[][] = [
     { label: "DEVTOOLS", title: "Chrome DevTools", icon: SiGooglechrome, code: "Numpad7" },
   ],
 ];
+
 type TechStackKeyboardProps = {
   leftContent?: ReactNode;
   highlightedKeys?: string[];
@@ -85,6 +86,7 @@ type TechStackKeyboardProps = {
   animateEntrance?: boolean;
   isDismissed?: boolean;
   keyCategoryOrder?: Record<string, number>;
+  desktopScale?: number;
 };
 
 export default function TechStackKeyboard({
@@ -94,13 +96,37 @@ export default function TechStackKeyboard({
   animateEntrance = false,
   isDismissed = false,
   keyCategoryOrder,
+  desktopScale = 0.85,
 }: TechStackKeyboardProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const updateMatch = () => setIsMobile(mediaQuery.matches);
+
+    updateMatch();
+    mediaQuery.addEventListener("change", updateMatch);
+    return () => mediaQuery.removeEventListener("change", updateMatch);
+  }, []);
+
+  const effectiveAnimateEntrance = isMobile ? false : animateEntrance;
+  const effectiveIsDismissed = isMobile ? false : isDismissed;
+
   return (
     <div
       className={
         leftContent
-          ? "tech-keyboard-cluster tech-keyboard-cluster--split"
-          : "tech-keyboard-cluster"
+          ? `tech-keyboard-cluster tech-keyboard-cluster--split${
+              isMobile ? " tech-keyboard-cluster--no-anim" : ""
+            }`
+          : `tech-keyboard-cluster${
+              isMobile ? " tech-keyboard-cluster--no-anim" : ""
+            }`
+      }
+      style={
+        {
+          "--kb-desktop-scale": !isMobile ? desktopScale : 1,
+        } as React.CSSProperties
       }
       role="group"
       aria-label="Technology skills keyboard"
@@ -113,8 +139,8 @@ export default function TechStackKeyboard({
         ariaLabel="Technology skills"
         highlightedKeys={highlightedKeys}
         onKeySelect={onKeySelect}
-        animateEntrance={animateEntrance}
-        isDismissed={isDismissed}
+        animateEntrance={effectiveAnimateEntrance}
+        isDismissed={effectiveIsDismissed}
         keyCategoryOrder={keyCategoryOrder}
       />
     </div>

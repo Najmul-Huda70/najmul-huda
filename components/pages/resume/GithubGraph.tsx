@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityCalendar } from "react-activity-calendar";
 import type { Activity } from "react-github-calendar";
+
 type YearOption = "last" | number;
 type Status = "loading" | "ready" | "error";
 type GridConfig = { blockSize: number; blockMargin: number; fontSize: number };
@@ -14,8 +15,7 @@ export type GithubGraphProps = {
 };
 
 const TOTAL_COLS = 53;
-const WEEKDAY_GUTTER = 36;
-const MIN_BLOCK = 4;
+const MIN_BLOCK = 5;
 const MAX_BLOCK = 14;
 
 const GRID_THEME = {
@@ -38,11 +38,9 @@ const REVEAL_CSS = `
 .gh-calendar-wrap .react-activity-calendar {
   width: 100%;
   max-width: 100%;
-  overflow: hidden;
 }
 .gh-calendar-wrap svg.react-activity-calendar__calendar {
   max-width: 100%;
-  height: auto;
   display: block;
 }
 `;
@@ -111,15 +109,17 @@ export default function GithubGraph({
       const width = el.clientWidth;
       if (!width) return;
 
-      const margin = width < 400 ? 2 : width < 640 ? 3 : 3.5;
+      const isMobile = width < 640;
+      const weekdayGutter = isMobile ? 28 : 38;
+      const margin = width < 380 ? 1.5 : isMobile ? 2 : 3.5;
       const usableForBlocks =
-        width - WEEKDAY_GUTTER - (TOTAL_COLS - 1) * margin;
-      const size = Math.floor(usableForBlocks / TOTAL_COLS);
+        width - weekdayGutter - (TOTAL_COLS - 1) * margin;
+      const rawSize = Math.floor(usableForBlocks / TOTAL_COLS);
 
       setGrid({
-        blockSize: Math.max(MIN_BLOCK, Math.min(MAX_BLOCK, size)),
+        blockSize: Math.max(MIN_BLOCK, Math.min(MAX_BLOCK, rawSize)),
         blockMargin: margin,
-        fontSize: width < 400 ? 10 : 12,
+        fontSize: isMobile ? 10 : 12,
       });
     };
 
@@ -176,7 +176,7 @@ export default function GithubGraph({
   const shownYear = payload?.year ?? selectedYear;
   const periodLabel =
     shownYear === "last" ? "in the last year" : `in ${shownYear}`;
-  const skeletonHeight = 7 * (grid.blockSize + grid.blockMargin) + 36;
+  const skeletonHeight = 7 * (grid.blockSize + grid.blockMargin) + 44;
 
   let body: React.ReactNode;
 
@@ -214,9 +214,9 @@ export default function GithubGraph({
     );
   } else {
     body = (
-      <div className="gh-reveal gh-calendar-wrap w-full">
+      <div className="gh-reveal gh-calendar-wrap w-full overflow-x-auto">
         <div
-          className="w-full"
+          className="w-full min-w-0"
           style={{
             opacity: status === "loading" ? 0.5 : 1,
             transition: "opacity 200ms ease",
@@ -228,7 +228,7 @@ export default function GithubGraph({
             theme={GRID_THEME}
             blockSize={grid.blockSize}
             blockMargin={grid.blockMargin}
-            blockRadius={2.5}
+            blockRadius={2}
             fontSize={grid.fontSize}
             showWeekdayLabels
             labels={{
@@ -244,7 +244,7 @@ export default function GithubGraph({
     <div className="w-full space-y-5">
       {/* Contribution Graph Card */}
       <div
-        className="w-full rounded-xl border p-4 sm:p-6 transition-colors"
+        className="w-full rounded-xl border p-3.5 sm:p-6 transition-colors"
         style={{
           backgroundColor: "var(--card)",
           borderColor: "var(--border)",
@@ -266,7 +266,7 @@ export default function GithubGraph({
 
           <aside
             aria-label="Filter contributions by year"
-            className="gh-year-scroll flex flex-row lg:flex-col flex-wrap lg:flex-nowrap gap-1.5 lg:w-28 lg:max-h-[156px] shrink-0"
+            className="flex flex-row lg:flex-col flex-wrap lg:flex-nowrap gap-1.5 lg:w-28 lg:max-h-[156px] shrink-0"
           >
             {yearOptions.map((o) => {
               const isActive = selectedYear === o.value;
@@ -276,7 +276,7 @@ export default function GithubGraph({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setSelectedYear(o.value)}
-                  className="cursor-pointer rounded-md border px-3 py-1.5 text-left text-xs font-medium whitespace-nowrap shrink-0 transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="cursor-pointer rounded-md border px-2.5 sm:px-3 py-1.5 text-left text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0 transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
                   style={{
                     backgroundColor: isActive
                       ? "rgb(var(--brand-surface, 184 242 57))"
@@ -298,7 +298,7 @@ export default function GithubGraph({
 
       {/* Find me on GitHub Div */}
       <div
-        className="mx-auto w-full max-w-[440px] min-h-[185px] flex flex-col items-center justify-center rounded-xl border px-6 py-7 text-center transition-colors"
+        className="mx-auto w-full max-w-[440px] min-h-[185px] flex flex-col items-center justify-center rounded-xl border px-5 sm:px-6 py-7 text-center transition-colors"
         style={{
           backgroundColor: "var(--card)",
           borderColor: "var(--border)",
