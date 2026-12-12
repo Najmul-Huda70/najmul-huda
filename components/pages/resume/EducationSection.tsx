@@ -140,11 +140,14 @@ function TimelineCard({
           isLeft ? "-right-1.5 border-r border-t" : "-left-1.5 border-b border-l"
         }`}
       />
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <h3 className="min-w-0 font-sans text-md font-semibold leading-snug tracking-tight text-text transition-colors duration-300 group-hover:text-brand sm:text-lg">
+
+  
+
+      <div className="flex flex-col gap-1 sm:flex-wrap sm:items-start sm:justify-between">
+        <h3 className="min-w-0 font-sans text-lg font-bold leading-snug tracking-tight text-text transition-colors duration-300 group-hover:text-brand sm:text-lg">
           {item.title}
         </h3>
-        <span className="w-fit shrink-0 rounded-lg px-2.5 py-1.5 font-mono text-[10px] font-medium text-text2 sm:text-[11px]">
+        <span className="w-fit shrink-0  px-2.5 py-1.5 font-mono text-[10px] font-medium text-text2 sm:text-[11px]">
           {item.period}
         </span>
       </div>
@@ -200,7 +203,10 @@ export default function ScrollTimeline() {
   const activeItem = items[active] || items[0];
 
   return (
-    <section aria-label="Education timeline" className="px-1 py-3 sm:px-2 sm:py-5">
+    <section
+      aria-label="Education timeline"
+      className="px-1 py-3 sm:px-2 sm:py-5"
+    >
       <div className="mx-auto max-w-5xl">
         <div ref={trackRef} className="relative">
           <div className="absolute bottom-0 left-[21px] top-0 w-px bg-border md:hidden" />

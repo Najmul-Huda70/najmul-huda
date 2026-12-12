@@ -11,6 +11,8 @@ import ScrollTimeline from "@/components/pages/resume/EducationSection";
 import CertificatesSection from "@/components/pages/resume/CertificatesSection";
 import { WatermarkHeading } from "@/components/ui/watermark-heading";
 import { Button } from "@/components/ui/button";
+import GithubGraph from "./GithubGraph";
+import CodeforcesStats from "./CodeforcesStats";
 
 interface ResumeTabsProps {
   skills: SkillItem[];
@@ -48,8 +50,8 @@ export default function ResumeTabs({
       {/* Filter Tab Buttons */}
       <div className="flex justify-center">
         <div
-          role="tablist"
-          aria-label="Resume sections"
+          role="group"
+          aria-label="Filter resume sections"
           className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
         >
           {TABS.map((tab) => {
@@ -58,8 +60,7 @@ export default function ResumeTabs({
               <Button
                 key={tab.id}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 variant={isActive ? "brand" : "outline"}
                 onClick={() => setActiveTab(tab.id)}
                 className={
@@ -80,7 +81,7 @@ export default function ResumeTabs({
             <div className="flex justify-center">
               <WatermarkHeading watermark="EDUCATION" heading="Education" />
             </div>
-           <ScrollTimeline />
+            <ScrollTimeline />
           </div>
         )}
 
@@ -104,6 +105,25 @@ export default function ResumeTabs({
             <CertificatesSection items={certificates} />
           </div>
         )}
+        <div className="space-y-8">
+          <div className="flex justify-center">
+            <WatermarkHeading
+              watermark="PROBLEM SOLVING"
+              heading="Codeforces"
+            />
+          </div>
+          <CodeforcesStats />
+        </div>
+
+        <div className="space-y-8">
+          <div className="flex justify-center">
+            <WatermarkHeading
+              watermark="GITHUB"
+              heading="GitHub"
+            />
+          </div>
+          <GithubGraph />
+        </div>
       </div>
     </div>
   );

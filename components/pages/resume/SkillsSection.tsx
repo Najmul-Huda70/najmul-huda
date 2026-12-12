@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { IconType } from "react-icons";
+import { useReducedMotion } from "framer-motion";
 import {
   SiC,
   SiCplusplus,
@@ -93,9 +94,11 @@ const SKILL_ICONS: Record<string, IconType> = {
 export default function SkillsSection({ skills }: { skills: SkillItem[] }) {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollFrameRef = useRef<number | null>(null);
   const scrollLockUntilRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDismissed, setIsDismissed] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const groupedCategories = useMemo(() => {
     if (!skills || skills.length === 0) return [];
@@ -126,31 +129,37 @@ export default function SkillsSection({ skills }: { skills: SkillItem[] }) {
     if (groupedCategories.length <= 1) return;
 
     const updateActiveOnScroll = () => {
-      if (sectionRef.current) {
-        const sectionRect = sectionRef.current.getBoundingClientRect();
-        const dismissThreshold = Math.min(440, window.innerHeight * 0.48);
-        const dismissed = sectionRect.bottom < dismissThreshold;
-        setIsDismissed((prev) => (prev === dismissed ? prev : dismissed));
-      }
+      if (scrollFrameRef.current !== null) return;
 
-      if (Date.now() < scrollLockUntilRef.current) return;
+      scrollFrameRef.current = window.requestAnimationFrame(() => {
+        scrollFrameRef.current = null;
 
-      const focusY = window.innerHeight * 0.38;
-      let bestIndex = 0;
-      let bestDistance = Number.POSITIVE_INFINITY;
-
-      cardRefs.current.forEach((el, index) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const cardCenter = rect.top + rect.height / 2;
-        const distance = Math.abs(cardCenter - focusY);
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          bestIndex = index;
+        if (sectionRef.current) {
+          const sectionRect = sectionRef.current.getBoundingClientRect();
+          const dismissThreshold = Math.min(440, window.innerHeight * 0.48);
+          const dismissed = sectionRect.bottom < dismissThreshold;
+          setIsDismissed((prev) => (prev === dismissed ? prev : dismissed));
         }
-      });
 
-      setActiveIndex((prev) => (prev === bestIndex ? prev : bestIndex));
+        if (Date.now() < scrollLockUntilRef.current) return;
+
+        const focusY = window.innerHeight * 0.38;
+        let bestIndex = 0;
+        let bestDistance = Number.POSITIVE_INFINITY;
+
+        cardRefs.current.forEach((el, index) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const cardCenter = rect.top + rect.height / 2;
+          const distance = Math.abs(cardCenter - focusY);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            bestIndex = index;
+          }
+        });
+
+        setActiveIndex((prev) => (prev === bestIndex ? prev : bestIndex));
+      });
     };
 
     updateActiveOnScroll();
@@ -160,6 +169,10 @@ export default function SkillsSection({ skills }: { skills: SkillItem[] }) {
     return () => {
       window.removeEventListener("scroll", updateActiveOnScroll);
       window.removeEventListener("resize", updateActiveOnScroll);
+      if (scrollFrameRef.current !== null) {
+        window.cancelAnimationFrame(scrollFrameRef.current);
+        scrollFrameRef.current = null;
+      }
     };
   }, [groupedCategories.length]);
 
@@ -198,11 +211,20 @@ export default function SkillsSection({ skills }: { skills: SkillItem[] }) {
         return (
           <div
             key={group.category}
+            role="button"
+            tabIndex={0}
+            aria-pressed={isActive}
             ref={(el) => {
               cardRefs.current[groupIndex] = el;
             }}
             onClick={() => setActiveIndex(groupIndex)}
-            className={`relative overflow-hidden rounded-2xl border p-6 sm:p-7 transition-all duration-300 space-y-4 cursor-pointer ${
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setActiveIndex(groupIndex);
+              }
+            }}
+            className={`relative w-full overflow-hidden rounded-2xl border p-6 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:p-7 ${
               isActive
                 ? "border-brand/75 bg-gradient-to-br from-card via-card to-brand/[0.06] shadow-[0_0_24px_rgb(var(--brand)/0.14)] opacity-100"
                 : "border-border bg-gradient-to-br from-card via-card to-surface2/60 shadow-sm opacity-75 hover:opacity-100 hover:border-brand/40"
@@ -261,7 +283,7 @@ export default function SkillsSection({ skills }: { skills: SkillItem[] }) {
     scrollLockUntilRef.current = Date.now() + 700;
     setActiveIndex(targetIndex);
     cardRefs.current[targetIndex]?.scrollIntoView({
-      behavior: "smooth",
+      behavior: prefersReducedMotion ? "auto" : "smooth",
       block: "center",
     });
   };
