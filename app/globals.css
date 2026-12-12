@@ -28,25 +28,34 @@
 
 [data-theme="dark"],
 :root[data-theme="dark"] {
-  --bg: #0c0d0e;
-  --card: #141518;
-  --border: #26282e;
-  --text: #f4f4f5;
-  --muted: #a1a1aa;
-  --dot-color: rgba(255, 255, 255, 0.14);
-  --btn-bg: #f4f4f5;
-  --btn-text: #0c0d0e;
-  --btn-hover: #e4e4e7;
+  /* Surfaces: charcoal with a slight cool tint, not pure black */
+  --bg: #0b0c0f;
+  --card: #14161b;
+  --surface: #14161b;
+  --surface2: #1c1f26;
+  --border: #262a33;
 
-  /* Theme tokens compatible with legacy & shadcn */
-  --surface: #141518;
-  --surface2: #1c1d21;
-  --text2: #a1a1aa;
-  --text3: #9ca3af;
-  --accent: #f4f4f5;
-  --accent-text: #0c0d0e;
-  --primary: #f4f4f5;
-  --primary-text: #0c0d0e;
+  /* Text */
+  --text: #eef0f3;
+  --text2: #a3aab6;
+  --text3: #7c8491;
+  --muted: #a3aab6;
+
+  /* Decorative */
+  --dot-color: rgba(255, 255, 255, 0.1);
+
+  /* Primary buttons */
+  --btn-bg: #eef0f3;
+  --btn-text: #0b0c0f;
+  --btn-hover: #d9dde4;
+
+  /* Accent: brand lime, used for focus rings and highlights */
+  --accent: #b8f239;
+  --accent-text: #0b0c0f;
+  --primary: #eef0f3;
+  --primary-text: #0b0c0f;
+
+  /* Brand tokens (RGB triplets, same format as before) */
   --brand: 184 242 57;
   --brand-surface: 184 242 57;
 }

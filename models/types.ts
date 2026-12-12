@@ -1,24 +1,16 @@
-export type WorkCategory = string;
-
 export type WorkStatus = "live" | "progress" | "archived";
-export type WorkType = "personal" | "team";
 
 export interface Work {
   _id: string;
   title: string;
   status: WorkStatus;
-  year: number;
-  type: WorkType;
-  category: WorkCategory;
-  short_description: string;
-  featured: boolean;
   tags: string[];
-  image: string[];
-  metricValue?: string;
-  metricLabel?: string;
+  short_description: string;
+  featured?: boolean;
+  image?: string[];
   githubUrl?: string;
   liveUrl?: string;
-  [key: string]: any;
+  demoUrl?: string;
 }
 
 export interface StatItem {

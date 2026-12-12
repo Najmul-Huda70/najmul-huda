@@ -2,10 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Copy, Phone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Mail,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import toast from "react-hot-toast";
 import { SITE } from "@/lib/site-config";
-import { GmailIcon, WhatsAppIcon } from "@/components/shared/SocialIcons";
 
 interface ContactChannel {
   id: "email" | "phone" | "whatsapp";
@@ -45,24 +51,18 @@ const DIRECT_CHANNELS: ContactChannel[] = [
   },
 ];
 
+const CHANNEL_ICONS = {
+  email: Mail,
+  phone: Phone,
+  whatsapp: MessageCircle,
+} as const;
+
 function ChannelBadge({ id }: { id: ContactChannel["id"] }) {
-  if (id === "email") {
-    return (
-      <span className="w-10 h-10 rounded-lg bg-white border border-border/60 flex items-center justify-center shadow-sm">
-        <GmailIcon size={20} />
-      </span>
-    );
-  }
-  if (id === "whatsapp") {
-    return (
-      <span className="w-10 h-10 rounded-lg bg-[#25D366]/15 border border-[#25D366]/30 flex items-center justify-center text-[#25D366]">
-        <WhatsAppIcon size={20} />
-      </span>
-    );
-  }
+  const Icon = CHANNEL_ICONS[id];
+
   return (
-    <span className="w-10 h-10 rounded-lg bg-[#0EA5E9] flex items-center justify-center text-white shadow-sm">
-      <Phone className="w-[18px] h-[18px]" aria-hidden="true" />
+    <span className="w-10 h-10 rounded-lg border border-border bg-surface2 text-text2 flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:text-brand group-hover:border-brand/40">
+      <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
     </span>
   );
 }
@@ -99,7 +99,7 @@ export default function DirectContactCards() {
         return (
           <div
             key={channel.id}
-            className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 lg:p-6 hover:bg-bg hover:border-brand/40 transition-all duration-200"
+            className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 lg:p-6 transition-all duration-200 hover:bg-surface2 hover:border-brand/40"
           >
             <div>
               <div className="flex items-center justify-between mb-6">
@@ -140,10 +140,7 @@ export default function DirectContactCards() {
                   className="w-6 h-6 rounded-md border border-border bg-bg flex items-center justify-center text-text2 hover:text-brand hover:border-brand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-colors shrink-0"
                 >
                   {isCopied ? (
-                    <Check
-                      className="w-3 h-3 text-brand"
-                      aria-hidden="true"
-                    />
+                    <Check className="w-3 h-3 text-brand" aria-hidden="true" />
                   ) : (
                     <Copy className="w-3 h-3" aria-hidden="true" />
                   )}

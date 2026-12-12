@@ -85,16 +85,17 @@ export default function ContactPage() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 hover:bg-bg hover:border-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-all duration-200"
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:border-brand/40 hover:bg-surface2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <span className="w-11 h-11 rounded-xl bg-white border border-border/60 flex items-center justify-center shrink-0 shadow-sm">
+                <span className="w-11 h-11 rounded-xl border border-border bg-surface2 flex items-center justify-center shrink-0 text-text2 transition-colors duration-200 group-hover:text-brand group-hover:border-brand/40">
                   {social.icon === "facebook" ? (
-                    <FacebookIcon size={24} className="text-[#1877F2]" />
+                    <FacebookIcon size={22} />
                   ) : (
-                    <LinkedinIcon size={22} className="text-[#0A66C2]" />
+                    <LinkedinIcon size={20} />
                   )}
                 </span>
+
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <h2 className="font-sans text-base font-semibold text-text">

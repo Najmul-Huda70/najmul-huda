@@ -108,8 +108,8 @@ export default function ResumeTabs({
         <div className="space-y-8">
           <div className="flex justify-center">
             <WatermarkHeading
-              watermark="PROBLEM SOLVING"
-              heading="Codeforces"
+              watermark="CODEFORCES"
+              heading="Problem Solving"
             />
           </div>
           <CodeforcesStats />

@@ -36,9 +36,9 @@ const watermarkTextVariants = cva(
   {
     variants: {
       size: {
-        sm: "text-[36px] sm:text-[64px] lg:text-[76px]",
-        default: "text-[40px] sm:text-[76px] lg:text-[98px]",
-        lg: "text-[48px] sm:text-[96px] lg:text-[130px]",
+        sm: "text-[36px] sm:text-[64px] lg:text-[70px]",
+        default: "text-[40px] sm:text-[76px] lg:text-[85px]",
+        lg: "text-[48px] sm:text-[96px] lg:text-[115px]",
       },
     },
     defaultVariants: {

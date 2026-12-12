@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import type { Work, WorkStatus } from "@/models/types";
 import { GithubIcon } from "@/components/shared/SocialIcons";
@@ -17,41 +18,92 @@ const STATUS_LABEL: Record<WorkStatus, string> = {
 export default function ProjectCard({
   work,
   index = 0,
+  intervalMs = 3000,
 }: {
   work: Work;
   index?: number;
+  intervalMs?: number;
 }) {
-  const [imgError, setImgError] = useState(false);
+  const images = useMemo(
+    () => (work.image ?? []).filter(Boolean),
+    [work.image]
+  );
+  const hasMultipleImages = images.length > 1;
+
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [failedIndices, setFailedIndices] = useState<Set<number>>(new Set());
+
   const visibleTags = work.tags?.slice(0, 6) ?? [];
   const demoHref =
     (typeof work.liveUrl === "string" && work.liveUrl) ||
     (typeof work.demoUrl === "string" && work.demoUrl) ||
     "";
 
+  useEffect(() => {
+    setActiveImageIndex(0);
+    setFailedIndices(new Set());
+  }, [work._id]);
+
+  useEffect(() => {
+    if (!hasMultipleImages || !intervalMs) return;
+
+    const timer = window.setInterval(() => {
+      setActiveImageIndex((prev) => (prev + 1) % images.length);
+    }, intervalMs);
+
+    return () => window.clearInterval(timer);
+  }, [hasMultipleImages, images.length, intervalMs]);
+
+  const currentImageSrc = images[activeImageIndex];
+  const isCurrentImageBroken = failedIndices.has(activeImageIndex);
+
+  const handleImageError = () => {
+    setFailedIndices((prev) => {
+      const next = new Set(prev);
+      next.add(activeImageIndex);
+      return next;
+    });
+  };
+
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-border bg-card overflow-hidden hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg transition-all duration-300">
-      {/* Top Image Banner */}
-      <div className="relative h-48 sm:h-52 w-full bg-surface2 overflow-hidden border-b border-border shrink-0">
+    <motion.article
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="group flex flex-col justify-between rounded-2xl border border-border bg-card overflow-hidden hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg transition-all duration-300"
+    >
+      {/* Top Image Banner — Fixed 16:9 Aspect Ratio */}
+      <div className="relative aspect-video w-full bg-surface2 overflow-hidden border-b border-border shrink-0">
         <span
-          className={`absolute top-3 right-3 z-10 font-mono text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm ${
-            work.status === "live"
+          className={`absolute top-3 right-3 z-20 font-mono text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm ${work.status === "live"
               ? "bg-brand-surface text-black"
               : "bg-bg text-text2 border border-border"
-          }`}
+            }`}
         >
           {STATUS_LABEL[work.status]}
         </span>
 
-        {work.image?.[0] && !imgError ? (
-          <Image
-            src={work.image[0]}
-            alt={work.title}
-            fill
-            priority={index === 0}
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            onError={() => setImgError(true)}
-          />
+        {currentImageSrc && !isCurrentImageBroken ? (
+          <AnimatePresence initial={false} mode="sync">
+            <motion.div
+              key={`${work._id}-${activeImageIndex}`}
+              initial={{ y: "100%", opacity: 0.85 }}
+              animate={{ y: "0%", opacity: 1 }}
+              exit={{ y: "-100%", opacity: 0.85 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 w-full h-full will-change-transform"
+            >
+              <Image
+                src={currentImageSrc}
+                alt={`${work.title} preview ${activeImageIndex + 1}`}
+                fill
+                priority={index === 0 && activeImageIndex === 0}
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px"
+                className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                onError={handleImageError}
+              />
+            </motion.div>
+          </AnimatePresence>
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <span className="text-3xl text-muted opacity-40">◆</span>
@@ -69,19 +121,19 @@ export default function ProjectCard({
           {work.short_description}
         </p>
 
-        {/* Tech Stack Pills */}
+        {/* Compact Tech Stack Pills */}
         {visibleTags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mb-5">
+          <div className="flex flex-wrap gap-1 mb-5">
             {visibleTags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full border border-brand/35 bg-brand-surface/20 dark:bg-brand/15 text-brand"
+                className="font-mono text-[10px] font-medium leading-tight px-2 py-0.5 rounded-full border border-brand/35 bg-brand-surface/20 dark:bg-brand/15 text-brand"
               >
                 {tag}
               </span>
             ))}
             {(work.tags?.length ?? 0) > 6 && (
-              <span className="font-mono text-[11px] text-text3 px-2 py-1">
+              <span className="font-mono text-[10px] text-text3 px-1.5 py-0.5">
                 +{(work.tags?.length ?? 0) - 6}
               </span>
             )}
@@ -135,6 +187,6 @@ export default function ProjectCard({
           )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
