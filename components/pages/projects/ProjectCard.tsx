@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -28,12 +29,15 @@ export default function ProjectCard({
     () => (work.image ?? []).filter(Boolean),
     [work.image]
   );
+
   const hasMultipleImages = images.length > 1;
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [failedIndices, setFailedIndices] = useState<Set<number>>(new Set());
 
-  const visibleTags = work.tags?.slice(0, 6) ?? [];
+  // Show all technology tags
+  const visibleTags = work.tags ?? [];
+
   const demoHref =
     (typeof work.liveUrl === "string" && work.liveUrl) ||
     (typeof work.demoUrl === "string" && work.demoUrl) ||
@@ -75,10 +79,11 @@ export default function ProjectCard({
       {/* Top Image Banner — Fixed 16:9 Aspect Ratio */}
       <div className="relative aspect-video w-full bg-surface2 overflow-hidden border-b border-border shrink-0">
         <span
-          className={`absolute top-3 right-3 z-20 font-mono text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm ${work.status === "live"
-            ? "bg-brand-surface text-black"
-            : "bg-bg text-text2 border border-border"
-            }`}
+          className={`absolute top-3 right-3 z-20 font-mono text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm ${
+            work.status === "live"
+              ? "bg-brand-surface text-black"
+              : "bg-bg text-text2 border border-border"
+          }`}
         >
           {STATUS_LABEL[work.status]}
         </span>
@@ -121,47 +126,30 @@ export default function ProjectCard({
           {work.short_description}
         </p>
 
-        {/* Tech Stack — Solid Brand Pills */}
+        {/* Tech Stack — All Solid Brand Pills */}
         {visibleTags.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-5">
             {visibleTags.map((tag) => (
               <span
                 key={tag}
                 className="
-          inline-flex items-center
-          rounded-full
-          bg-brand-surface
-          px-3 py-1
-          font-mono text-[10px]
-          font-semibold leading-tight
-          text-black
-          whitespace-nowrap
-          shadow-sm
-          transition-all duration-200
-          hover:brightness-95
-          hover:shadow-md
-        "
+                  inline-flex items-center
+                  rounded-full
+                  bg-brand-surface
+                  px-3 py-1
+                  font-mono text-[10px]
+                  font-semibold leading-tight
+                  text-black
+                  whitespace-nowrap
+                  shadow-sm
+                  transition-all duration-200
+                  hover:brightness-95
+                  hover:shadow-md
+                "
               >
                 {tag}
               </span>
             ))}
-
-            {(work.tags?.length ?? 0) > 6 && (
-              <span
-                className="
-          inline-flex items-center
-          rounded-full
-          border border-border
-          bg-surface2
-          px-2.5 py-1
-          font-mono text-[10px]
-          font-medium
-          text-text3
-        "
-              >
-                +{work.tags!.length - 6}
-              </span>
-            )}
           </div>
         )}
 

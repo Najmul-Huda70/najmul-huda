@@ -35,6 +35,11 @@ export const PORTFOLIO_WORKS: Work[] = [
       "PostgreSQL",
       "Prisma",
       "TanStack Query",
+      "TanStack Table",
+      "Zod",
+      "Radix UI",
+      "Recharts",
+      "Nodemailer",
     ],
     short_description:
       "A modern, full-stack, automated mess management web application for bachelor occupants, students, and hostel boarders.",
@@ -52,20 +57,19 @@ export const PORTFOLIO_WORKS: Work[] = [
     _id: "6a6303acaa456698a8654fab",
     title: "Aura Canvas – Online Art Marketplace",
     status: "live",
-    tags: ["Next.js", "Express", "MongoDB", "JavaScript"],
+    tags: ["MERN", "JavaScript", "Better Auth","Axios","Tailwind CSS","Framer Motion","Stripe",],
     short_description:
-      "Aura Canvas is a full-stack digital platform that connects art lovers, collectors, and buyers with talented artists. The platform allows users to browse, discover, and purchase original artworks, while artists can upload and manage their creations, and an admin oversees the entire system.",
-    featured: true,
+      "A MERN Stack digital platform that connects art lovers, collectors, and buyers with talented artists, featuring Stripe-powered artwork purchases and tier-based subscription plans.",
     image: ["/images/projects/aura-canvas/aura-canvas.webp"],
     githubUrl:
-      "https://github.com/Najmul-Huda70/aura-canvas-client/blob/main/README.md",
+      "https://github.com/Najmul-Huda70/aura-canvas-client",
     liveUrl: "https://aura-canvas-client.vercel.app",
   },
   {
     _id: "6a630966afd10b80b1b65992",
     title: "MediQueue",
     status: "live",
-    tags: ["Next.js", "JavaScript", "Express", "MongoDB"],
+    tags: ["MERN", "JavaScript", "better-auth","framer-motion","stripe",],
     short_description:
       "MediQueue is a robust, full-stack web application engineered to bridge the gap between medical aspirants, students, and professional tutors. The platform simplifies online learning schedules, eliminates scheduling conflicts, and provides a structured interface for managing tutor profiles, dynamic bookings, and learning workflows.",
     featured: true,
