@@ -65,19 +65,19 @@ export const PORTFOLIO_WORKS: Work[] = [
       "https://github.com/Najmul-Huda70/aura-canvas-client",
     liveUrl: "https://aura-canvas-client.vercel.app",
   },
-  {
-    _id: "6a630966afd10b80b1b65992",
-    title: "MediQueue",
-    status: "live",
-    tags: ["MERN", "JavaScript", "better-auth","framer-motion","stripe",],
-    short_description:
-      "MediQueue is a robust, full-stack web application engineered to bridge the gap between medical aspirants, students, and professional tutors. The platform simplifies online learning schedules, eliminates scheduling conflicts, and provides a structured interface for managing tutor profiles, dynamic bookings, and learning workflows.",
-    featured: true,
-    image: ["/images/projects/mediqueue/mediqueue.webp"],
-    githubUrl:
-      "https://github.com/Najmul-Huda70/MediQueue-client",
-    liveUrl: "https://medi-client-najmul.vercel.app",
-  },
+  // {
+  //   _id: "6a630966afd10b80b1b65992",
+  //   title: "MediQueue",
+  //   status: "live",
+  //   tags: ["MERN", "JavaScript", "better-auth","framer-motion","stripe",],
+  //   short_description:
+  //     "MediQueue is a robust, full-stack web application engineered to bridge the gap between medical aspirants, students, and professional tutors. The platform simplifies online learning schedules, eliminates scheduling conflicts, and provides a structured interface for managing tutor profiles, dynamic bookings, and learning workflows.",
+  //   featured: true,
+  //   image: ["/images/projects/mediqueue/mediqueue.webp"],
+  //   githubUrl:
+  //     "https://github.com/Najmul-Huda70/MediQueue-client",
+  //   liveUrl: "https://medi-client-najmul.vercel.app",
+  // },
 ];
 export const PORTFOLIO_SKILLS: SkillItem[] = [
   // Languages
