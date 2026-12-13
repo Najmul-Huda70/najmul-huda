@@ -9,11 +9,11 @@ import type {
 export const PORTFOLIO_WORKS: Work[] = [
   {
     _id: "6a632e3f074f077ae81fb1f0",
-    title: "Computer Club, Department of CSE, Netrokona University",
+    title: "NEUCC — Club Management Platform",
     status: "live",
     tags: ["TypeScript", "Next.js", "Express", "MongoDB", "Tailwind"],
     short_description:
-      "A production-ready full-stack TypeScript web application for the Computer Club, Department of CSE, Netrokona University.",
+      "A full-stack club management platform for memberships, committees, events, and organizational operations.",
     featured: true,
     image: [
       "/images/projects/neucc/neucc.webp",
@@ -26,7 +26,7 @@ export const PORTFOLIO_WORKS: Work[] = [
   },
   {
     _id: "6a7d4f06475e9ed9ffd1748d",
-    title: "2nd Home — Mess Management System",
+    title: "2nd Home — Smart Mess Management",
     status: "live",
     tags: [
       "Next.js",
@@ -42,7 +42,7 @@ export const PORTFOLIO_WORKS: Work[] = [
       "Nodemailer",
     ],
     short_description:
-      "A modern, full-stack, automated mess management web application for bachelor occupants, students, and hostel boarders.",
+      "A multi-tenant platform for managing meals, expenses, member deposits, and shared finances across multiple messes.",
     featured: true,
     image: [
       "/images/projects/2nd-home/second-home.webp",
@@ -55,11 +55,11 @@ export const PORTFOLIO_WORKS: Work[] = [
   },
   {
     _id: "6a6303acaa456698a8654fab",
-    title: "Aura Canvas – Online Art Marketplace",
+    title: "Aura Canvas – Art Marketplace",
     status: "live",
     tags: ["MERN", "JavaScript", "Better Auth","Axios","Tailwind CSS","Framer Motion","Stripe",],
     short_description:
-      "A MERN Stack digital platform that connects art lovers, collectors, and buyers with talented artists, featuring Stripe-powered artwork purchases and tier-based subscription plans.",
+      "A MERN Stack digital platform that connects art lovers, collectors, and buyers with talented artists and tier-based subscription plans.",
     image: ["/images/projects/aura-canvas/aura-canvas.webp"],
     githubUrl:
       "https://github.com/Najmul-Huda70/aura-canvas-client",
@@ -75,7 +75,7 @@ export const PORTFOLIO_WORKS: Work[] = [
     featured: true,
     image: ["/images/projects/mediqueue/mediqueue.webp"],
     githubUrl:
-      "https://github.com/Najmul-Huda70/MediQueue-client/blob/main/README.md",
+      "https://github.com/Najmul-Huda70/MediQueue-client",
     liveUrl: "https://medi-client-najmul.vercel.app",
   },
 ];

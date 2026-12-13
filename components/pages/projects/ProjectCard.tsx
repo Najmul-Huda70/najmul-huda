@@ -118,7 +118,7 @@ export default function ProjectCard({
 
       {/* Card Body */}
       <div className="p-5 sm:p-6 flex flex-col flex-1">
-        <h2 className="font-sans text-lg sm:text-xl font-bold tracking-tight text-text mb-2 line-clamp-2 group-hover:text-brand transition-colors">
+        <h2 className="font-sans text-md sm:text-lg font-bold tracking-tight text-text mb-2 line-clamp-2 group-hover:text-brand transition-colors">
           {work.title}
         </h2>
 
