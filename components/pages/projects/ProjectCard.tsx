@@ -76,8 +76,8 @@ export default function ProjectCard({
       <div className="relative aspect-video w-full bg-surface2 overflow-hidden border-b border-border shrink-0">
         <span
           className={`absolute top-3 right-3 z-20 font-mono text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm ${work.status === "live"
-              ? "bg-brand-surface text-black"
-              : "bg-bg text-text2 border border-border"
+            ? "bg-brand-surface text-black"
+            : "bg-bg text-text2 border border-border"
             }`}
         >
           {STATUS_LABEL[work.status]}
@@ -121,20 +121,45 @@ export default function ProjectCard({
           {work.short_description}
         </p>
 
-        {/* Compact Tech Stack Pills */}
+        {/* Tech Stack — Solid Brand Pills */}
         {visibleTags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-5">
+          <div className="flex flex-wrap gap-2 mb-5">
             {visibleTags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[10px] font-medium leading-tight px-2 py-0.5 rounded-full border border-brand/35 bg-brand-surface/20 dark:bg-brand/15 text-brand"
+                className="
+          inline-flex items-center
+          rounded-full
+          bg-brand-surface
+          px-3 py-1
+          font-mono text-[10px]
+          font-semibold leading-tight
+          text-black
+          whitespace-nowrap
+          shadow-sm
+          transition-all duration-200
+          hover:brightness-95
+          hover:shadow-md
+        "
               >
                 {tag}
               </span>
             ))}
+
             {(work.tags?.length ?? 0) > 6 && (
-              <span className="font-mono text-[10px] text-text3 px-1.5 py-0.5">
-                +{(work.tags?.length ?? 0) - 6}
+              <span
+                className="
+          inline-flex items-center
+          rounded-full
+          border border-border
+          bg-surface2
+          px-2.5 py-1
+          font-mono text-[10px]
+          font-medium
+          text-text3
+        "
+              >
+                +{work.tags!.length - 6}
               </span>
             )}
           </div>
